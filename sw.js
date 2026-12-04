@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sergio-finanzas-pin-v20261202223409';
+const CACHE_NAME = 'sergio-finanzas-pin-v20261203232542';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './datos_cifrados.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
