@@ -48,14 +48,13 @@
   const pinPad = document.getElementById("pinPad");
   const appShell = document.getElementById("appShell");
 
-  function paintDots() {
+  const paintDots = () =>
     pinDots.forEach((d, idx) => d.classList.toggle("filled", idx < enteredPin.length));
-  }
 
   async function tryUnlock(pin) {
     if (busy) return;
     busy = true;
-    pinError.textContent = "Verificando...";
+    pinError.textContent = "Verificando";
     try {
       const data = await decryptPayload(window.DATOS_SERGIO_CIFRADOS, pin);
       sessionStorage.setItem("sm_pin_ok", pin);
@@ -110,372 +109,514 @@
   function initDashboard(data) {
     if (!data) return;
 
-    const btnLock = document.getElementById("btnLock");
-    if (btnLock) {
-      btnLock.onclick = () => {
-        sessionStorage.removeItem("sm_pin_ok");
-        location.reload();
+    const fmtCOP = (v) => "$" + Math.round(Number(v || 0)).toLocaleString("es-CO");
+    const fmtShort = (v) => {
+      const n = Number(v || 0);
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
+      if (n >= 1000) return Math.round(n / 1000) + "k";
+      return String(Math.round(n));
+    };
+
+    const CAT_COLORS = {
+      COMPRAS: "#60a5fa",
+      FOOD: "#10b981",
+      CASA: "#e5a93b",
+      "FIJOS MIOS": "#a78bfa",
+      GASOLINA: "#e06c75",
+      MOTO: "#38bdf8",
+      AMANTE: "#f472b6"
+    };
+
+    const CAT_LABELS = {
+      COMPRAS: "Compras",
+      FOOD: "Comida",
+      CASA: "Casa",
+      "FIJOS MIOS": "Fijos",
+      GASOLINA: "Gasolina",
+      MOTO: "Moto",
+      AMANTE: "Amante"
+    };
+
+    const DAYS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    const MONTHS_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+    function formatDayHeading(isoDate, mesFallback) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) {
+        return `Sin fecha registrada · ${mesFallback || ""}`.trim();
+      }
+      const [y, m, d] = isoDate.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      const dayName = DAYS[dt.getDay()];
+      return `${dayName} ${d} ${MONTHS_SHORT[m - 1]} ${y}`;
+    }
+
+    function formatShortDate(isoDate, mesFallback) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return (mesFallback || "—").slice(0, 3);
+      const [, m, d] = isoDate.split("-").map(Number);
+      return `${String(d).padStart(2, "0")} ${MONTHS_SHORT[m - 1]}`;
+    }
+
+    let state = {
+      view: "dashboard",
+      period: data.mes_actual || "Diciembre",
+      includeAmante: false,
+      search: "",
+      cat: "ALL",
+      met: "ALL",
+      sortAsc: false
+    };
+
+    const els = {
+      syncStamp: document.getElementById("syncStamp"),
+      pageTitle: document.getElementById("pageTitle"),
+      pageSub: document.getElementById("pageSub"),
+      toggleAmante: document.getElementById("toggleAmante"),
+      btnExportCsv: document.getElementById("btnExportCsv"),
+      btnLock: document.getElementById("btnLock"),
+      kpiGrid: document.getElementById("kpiGrid"),
+      monthlyChart: document.getElementById("monthlyChart"),
+      chartModeLabel: document.getElementById("chartModeLabel"),
+      chartPeakLabel: document.getElementById("chartPeakLabel"),
+      catPeriodBadge: document.getElementById("catPeriodBadge"),
+      categoryBars: document.getElementById("categoryBars"),
+      methodsBadge: document.getElementById("methodsBadge"),
+      methodsGrid: document.getElementById("methodsGrid"),
+      recentPurchases: document.getElementById("recentPurchases"),
+      btnSeeAllPurchases: document.getElementById("btnSeeAllPurchases"),
+      searchInput: document.getElementById("searchInput"),
+      filterCat: document.getElementById("filterCat"),
+      filterMet: document.getElementById("filterMet"),
+      btnSortDate: document.getElementById("btnSortDate"),
+      sortDateLabel: document.getElementById("sortDateLabel"),
+      timelineSummary: document.getElementById("timelineSummary"),
+      timelineFeed: document.getElementById("timelineFeed"),
+      annualBody: document.getElementById("annualBody"),
+      annualFoot: document.getElementById("annualFoot")
+    };
+
+    els.syncStamp.textContent = data.ultima_actualizacion || "Actualizado";
+
+    const getMonthTotal = (m) =>
+      state.includeAmante ? m.total_personal + (m.amante || 0) : m.total_personal;
+
+    function getPeriodTotals() {
+      const meses = data.resumen_anual_2026 || [];
+      if (state.period === "Anual") {
+        const agg = { comida: 0, compras: 0, casa: 0, gasolina: 0, fijos: 0, moto: 0, amante: 0, total: 0 };
+        meses.forEach((m) => {
+          agg.comida += m.comida || 0;
+          agg.compras += m.compras || 0;
+          agg.casa += m.casa || 0;
+          agg.gasolina += m.gasolina || 0;
+          agg.fijos += m.fijos || 0;
+          agg.moto += m.moto || 0;
+          agg.amante += m.amante || 0;
+          agg.total += getMonthTotal(m);
+        });
+        return agg;
+      }
+      const found = meses.find((m) => m.mes === state.period) || { comida: 0, compras: 0, casa: 0, gasolina: 0, fijos: 0, moto: 0, amante: 0, total_personal: 0 };
+      return {
+        comida: found.comida || 0,
+        compras: found.compras || 0,
+        casa: found.casa || 0,
+        gasolina: found.gasolina || 0,
+        fijos: found.fijos || 0,
+        moto: found.moto || 0,
+        amante: found.amante || 0,
+        total: getMonthTotal(found)
       };
     }
 
-  const fmtCOP = (v) =>
-    "$" + Math.round(Number(v || 0)).toLocaleString("es-CO");
-
-  const fmtShort = (v) => {
-    const n = Number(v || 0);
-    if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
-    if (n >= 1000) return Math.round(n / 1000) + "k";
-    return String(Math.round(n));
-  };
-
-  const CAT_COLORS = {
-    COMPRAS: "#3b82f6",
-    FOOD: "#10b981",
-    CASA: "#f59e0b",
-    "FIJOS MIOS": "#8b5cf6",
-    GASOLINA: "#f43f5e",
-    MOTO: "#06b6d4",
-    AMANTE: "#ec4899"
-  };
-
-  let state = {
-    period: data.mes_actual || "Diciembre",
-    includeAmante: false,
-    search: "",
-    cat: "ALL",
-    met: "ALL"
-  };
-
-  const els = {
-    syncStamp: document.getElementById("syncStamp"),
-    toggleAmante: document.getElementById("toggleAmante"),
-    btnExportCsv: document.getElementById("btnExportCsv"),
-    periodTabs: document.getElementById("periodTabs"),
-    kpiGrid: document.getElementById("kpiGrid"),
-    monthlyChart: document.getElementById("monthlyChart"),
-    chartModeLabel: document.getElementById("chartModeLabel"),
-    catPeriodBadge: document.getElementById("catPeriodBadge"),
-    donutChart: document.getElementById("donutChart"),
-    categoryBars: document.getElementById("categoryBars"),
-    methodsBadge: document.getElementById("methodsBadge"),
-    methodsGrid: document.getElementById("methodsGrid"),
-    searchInput: document.getElementById("searchInput"),
-    filterCat: document.getElementById("filterCat"),
-    filterMet: document.getElementById("filterMet"),
-    movsBody: document.getElementById("movsBody"),
-    tableFooter: document.getElementById("tableFooter"),
-    annualBody: document.getElementById("annualBody")
-  };
-
-  els.syncStamp.textContent = `Actualizado ${data.ultima_actualizacion}`;
-
-  const getMonthTotal = (m) =>
-    state.includeAmante ? m.total_personal + (m.amante || 0) : m.total_personal;
-
-  function getPeriodTotals() {
-    const meses = data.resumen_anual_2026 || [];
-    if (state.period === "Anual") {
-      const agg = { comida: 0, compras: 0, casa: 0, gasolina: 0, fijos: 0, moto: 0, amante: 0, total: 0 };
-      meses.forEach((m) => {
-        agg.comida += m.comida || 0;
-        agg.compras += m.compras || 0;
-        agg.casa += m.casa || 0;
-        agg.gasolina += m.gasolina || 0;
-        agg.fijos += m.fijos || 0;
-        agg.moto += m.moto || 0;
-        agg.amante += m.amante || 0;
-        agg.total += getMonthTotal(m);
+    function getSortedMovs(applyFilters) {
+      const mesRank = { Diciembre: 12, Noviembre: 11 };
+      let list = (data.movimientos || []).filter((m) => state.period === "Anual" || m.mes === state.period);
+      if (applyFilters) {
+        list = list.filter((m) => {
+          if (state.cat !== "ALL" && m.categoria !== state.cat) return false;
+          if (state.met !== "ALL" && m.metodo !== state.met) return false;
+          if (state.search && !m.descripcion.toLowerCase().includes(state.search.toLowerCase())) return false;
+          return true;
+        });
+      }
+      return list.slice().sort((a, b) => {
+        const da = a.fecha || "";
+        const db = b.fecha || "";
+        if (da && db) {
+          return state.sortAsc ? da.localeCompare(db) : db.localeCompare(da);
+        }
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        return (mesRank[b.mes] || 0) - (mesRank[a.mes] || 0);
       });
-      return agg;
-    }
-    const found = meses.find((m) => m.mes === state.period) || { comida: 0, compras: 0, casa: 0, gasolina: 0, fijos: 0, moto: 0, amante: 0, total_personal: 0 };
-    return {
-      comida: found.comida || 0,
-      compras: found.compras || 0,
-      casa: found.casa || 0,
-      gasolina: found.gasolina || 0,
-      fijos: found.fijos || 0,
-      moto: found.moto || 0,
-      amante: found.amante || 0,
-      total: getMonthTotal(found)
-    };
-  }
-
-  function renderKPIs() {
-    const meses = data.resumen_anual_2026 || [];
-    const cur = getPeriodTotals();
-    const activeMonths = meses.filter((m) => m.total_personal > 0 && m.mes !== "Diciembre");
-    const avgPersonal = activeMonths.length
-      ? activeMonths.reduce((a, b) => a + getMonthTotal(b), 0) / activeMonths.length
-      : 0;
-
-    const cats = [
-      ["COMPRAS", cur.compras],
-      ["FOOD", cur.comida],
-      ["CASA", cur.casa],
-      ["FIJOS MIOS", cur.fijos],
-      ["GASOLINA", cur.gasolina],
-      ["MOTO", cur.moto]
-    ].sort((a, b) => b[1] - a[1]);
-    const topCat = cats[0] && cats[0][1] > 0 ? cats[0] : ["—", 0];
-
-    const nov = meses.find((m) => m.mes === "Noviembre");
-    const oct = meses.find((m) => m.mes === "Octubre");
-    let compText = "Acumulado Ene–Dic 2026";
-    let compClass = "";
-    if (state.period === "Noviembre" && oct && nov) {
-      const diff = nov.total_personal - oct.total_personal;
-      const pct = oct.total_personal ? Math.round((diff / oct.total_personal) * 100) : 0;
-      compText = `${diff <= 0 ? "↓" : "↑"} ${Math.abs(pct)}% vs Octubre (${fmtCOP(oct.total_personal)})`;
-      compClass = diff <= 0 ? "good" : "warn";
-    } else if (state.period === "Diciembre" && nov) {
-      compText = `Noviembre cerró en ${fmtCOP(nov.total_personal)}`;
-      compClass = "good";
     }
 
-    const total2026 = meses.reduce((a, b) => a + getMonthTotal(b), 0);
-
-    els.kpiGrid.innerHTML = `
-      <div class="kpi-card">
-        <div class="kpi-label">Gasto · ${state.period}</div>
-        <div class="kpi-value">${fmtCOP(cur.total)}</div>
-        <div class="kpi-sub ${compClass}">${compText}</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Promedio Mensual 2026</div>
-        <div class="kpi-value">${fmtCOP(avgPersonal)}</div>
-        <div class="kpi-sub">Base: ${activeMonths.length} meses cerrados (Ene–Nov)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Categoría Principal</div>
-        <div class="kpi-value">${topCat[0]}</div>
-        <div class="kpi-sub">${fmtCOP(topCat[1])} (${cur.total ? Math.round((topCat[1] / cur.total) * 100) : 0}%)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Total Acumulado 2026</div>
-        <div class="kpi-value">${fmtCOP(total2026)}</div>
-        <div class="kpi-sub">${state.includeAmante ? "Incluye aportes a Amante" : "Solo gastos personales"}</div>
-      </div>
-    `;
-  }
-
-  function renderMonthlyChart() {
-    const meses = data.resumen_anual_2026 || [];
-    const maxVal = Math.max(...meses.map((m) => getMonthTotal(m)), 1);
-    els.chartModeLabel.textContent = state.includeAmante ? "Personal + Amante" : "Solo gastos personales";
-
-    els.monthlyChart.innerHTML = meses
-      .map((m) => {
-        const val = getMonthTotal(m);
-        const pct = Math.max(3, Math.round((val / maxVal) * 100));
-        const isActive = m.mes === state.period;
-        const shortM = m.mes.slice(0, 3);
-        return `
-          <div class="bar-col ${isActive ? "active" : ""}" data-mes="${m.mes}" title="${m.mes}: ${fmtCOP(val)}">
-            <span class="bar-val">${val > 0 ? fmtShort(val) : ""}</span>
-            <div class="bar-track">
-              <div class="bar-fill" style="height:${val > 0 ? pct : 0}%"></div>
-            </div>
-            <span class="bar-lbl">${shortM}</span>
-          </div>
-        `;
-      })
-      .join("");
-  }
-
-  function renderCategoryBreakdown() {
-    const cur = getPeriodTotals();
-    els.catPeriodBadge.textContent = state.period;
-
-    const items = [
-      { name: "COMPRAS", val: cur.compras, color: CAT_COLORS.COMPRAS },
-      { name: "FOOD", val: cur.comida, color: CAT_COLORS.FOOD },
-      { name: "CASA", val: cur.casa, color: CAT_COLORS.CASA },
-      { name: "FIJOS MIOS", val: cur.fijos, color: CAT_COLORS["FIJOS MIOS"] },
-      { name: "GASOLINA", val: cur.gasolina, color: CAT_COLORS.GASOLINA },
-      { name: "MOTO", val: cur.moto, color: CAT_COLORS.MOTO }
-    ];
-    if (state.includeAmante && cur.amante > 0) {
-      items.push({ name: "AMANTE", val: cur.amante, color: CAT_COLORS.AMANTE });
+    function updateHeader() {
+      const titles = {
+        dashboard: state.period === "Anual" ? "Resumen 2026" : `${state.period} 2026`,
+        compras: `Compras por fecha · ${state.period === "Anual" ? "2026" : state.period}`,
+        anual: "Resumen anual 2026"
+      };
+      const subs = {
+        dashboard: `Sincronizado con Notion (${data.ultima_actualizacion})`,
+        compras: "Listado cronológico agrupado por día con subtotal diario",
+        anual: "Comparativo de enero a diciembre por categoría"
+      };
+      els.pageTitle.textContent = titles[state.view];
+      els.pageSub.textContent = subs[state.view];
     }
-    items.sort((a, b) => b.val - a.val);
 
-    const total = items.reduce((a, b) => a + b.val, 0);
-    const radius = 56;
-    const circ = 2 * Math.PI * radius;
-    let offset = 0;
+    function renderKPIs() {
+      const meses = data.resumen_anual_2026 || [];
+      const cur = getPeriodTotals();
+      const closed = meses.filter((m) => m.total_personal > 0 && m.mes !== "Diciembre");
+      const avg = closed.length ? closed.reduce((a, b) => a + getMonthTotal(b), 0) / closed.length : 0;
 
-    const segments = items
-      .filter((i) => i.val > 0)
-      .map((i) => {
-        const frac = total > 0 ? i.val / total : 0;
-        const len = frac * circ;
-        const seg = `<circle cx="75" cy="75" r="${radius}" fill="none" stroke="${i.color}" stroke-width="18" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 75 75)" />`;
-        offset += len;
-        return seg;
-      })
-      .join("");
+      const cats = [
+        ["Compras", cur.compras],
+        ["Comida", cur.comida],
+        ["Casa", cur.casa],
+        ["Fijos", cur.fijos],
+        ["Gasolina", cur.gasolina],
+        ["Moto", cur.moto]
+      ].sort((a, b) => b[1] - a[1]);
+      const top = cats[0] && cats[0][1] > 0 ? cats[0] : ["Sin datos", 0];
 
-    els.donutChart.innerHTML = `
-      <svg width="150" height="150" viewBox="0 0 150 150">
-        <circle cx="75" cy="75" r="${radius}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18" />
-        ${segments}
-      </svg>
-      <div class="donut-center">
-        <small>Total</small>
-        <strong>${fmtShort(total)}</strong>
-      </div>
-    `;
+      const nov = meses.find((m) => m.mes === "Noviembre");
+      const oct = meses.find((m) => m.mes === "Octubre");
+      let compText = "Enero a diciembre";
+      let compClass = "";
+      if (state.period === "Noviembre" && oct && nov) {
+        const diff = nov.total_personal - oct.total_personal;
+        const pct = oct.total_personal ? Math.round((diff / oct.total_personal) * 100) : 0;
+        compText = `${diff <= 0 ? "" : "+"}${pct}% vs octubre`;
+        compClass = diff <= 0 ? "good" : "warn";
+      } else if (state.period === "Diciembre" && nov) {
+        compText = `Noviembre cerró en ${fmtCOP(nov.total_personal)}`;
+      }
 
-    els.categoryBars.innerHTML = items
-      .filter((i) => i.val > 0)
-      .map((i) => {
-        const pct = total > 0 ? Math.round((i.val / total) * 100) : 0;
-        return `
-          <div>
-            <div class="cat-row-top">
-              <span class="cat-name"><span class="dot" style="background:${i.color}"></span>${i.name}</span>
-              <span>${fmtCOP(i.val)} <small style="color:var(--muted)">(${pct}%)</small></span>
+      const movCount = getSortedMovs(false).length;
+      const total2026 = meses.reduce((a, b) => a + getMonthTotal(b), 0);
+
+      els.kpiGrid.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Gasto del período</div>
+          <div class="kpi-value">${fmtCOP(cur.total)}</div>
+          <div class="kpi-sub ${compClass}">${compText}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Promedio mensual</div>
+          <div class="kpi-value">${fmtCOP(avg)}</div>
+          <div class="kpi-sub">Base: ${closed.length} meses cerrados</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mayor categoría</div>
+          <div class="kpi-value">${top[0]}</div>
+          <div class="kpi-sub">${fmtCOP(top[1])} · ${cur.total ? Math.round((top[1] / cur.total) * 100) : 0}%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">${state.period === "Anual" ? "Total 2026" : "Compras registradas"}</div>
+          <div class="kpi-value">${state.period === "Anual" ? fmtCOP(total2026) : movCount}</div>
+          <div class="kpi-sub">${state.period === "Anual" ? (state.includeAmante ? "Incluye aportes Amante" : "Solo personal") : `Acumulado 2026: ${fmtShort(total2026)}`}</div>
+        </div>
+      `;
+    }
+
+    function renderMonthlyChart() {
+      const meses = data.resumen_anual_2026 || [];
+      const maxVal = Math.max(...meses.map((m) => getMonthTotal(m)), 1);
+      const peakMonth = meses.reduce((best, m) => (getMonthTotal(m) > getMonthTotal(best) ? m : best), meses[0]);
+      els.chartModeLabel.textContent = state.includeAmante ? "Personal y aportes Amante" : "Solo gastos personales";
+      els.chartPeakLabel.textContent = peakMonth ? `Pico: ${peakMonth.mes} (${fmtShort(getMonthTotal(peakMonth))})` : "";
+
+      els.monthlyChart.innerHTML = meses
+        .map((m) => {
+          const val = getMonthTotal(m);
+          const pct = val > 0 ? Math.max(4, Math.round((val / maxVal) * 100)) : 0;
+          const isActive = m.mes === state.period;
+          return `
+            <div class="bar-col ${isActive ? "active" : ""}" data-mes="${m.mes}" title="${m.mes}: ${fmtCOP(val)}">
+              <span class="bar-val">${val > 0 ? fmtShort(val) : ""}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="height:${pct}%"></div>
+              </div>
+              <span class="bar-lbl">${m.mes.slice(0, 3)}</span>
             </div>
-            <div class="cat-bar-bg">
-              <div class="cat-bar-fill" style="width:${pct}%;background:${i.color}"></div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCategories() {
+      const cur = getPeriodTotals();
+      els.catPeriodBadge.textContent = state.period === "Anual" ? "Todo 2026" : `${state.period} 2026`;
+      const items = [
+        { key: "COMPRAS", val: cur.compras },
+        { key: "FOOD", val: cur.comida },
+        { key: "CASA", val: cur.casa },
+        { key: "FIJOS MIOS", val: cur.fijos },
+        { key: "GASOLINA", val: cur.gasolina },
+        { key: "MOTO", val: cur.moto }
+      ];
+      if (state.includeAmante && cur.amante > 0) items.push({ key: "AMANTE", val: cur.amante });
+      items.sort((a, b) => b.val - a.val);
+
+      const total = items.reduce((a, b) => a + b.val, 0);
+      els.categoryBars.innerHTML = items
+        .filter((i) => i.val > 0)
+        .map((i) => {
+          const pct = total > 0 ? Math.round((i.val / total) * 100) : 0;
+          const color = CAT_COLORS[i.key] || "#6b7280";
+          return `
+            <div>
+              <div class="cat-item-top">
+                <span class="cat-name"><span class="cat-dot" style="background:${color}"></span>${CAT_LABELS[i.key] || i.key}</span>
+                <span class="cat-amt">${fmtCOP(i.val)}<span class="cat-pct">${pct}%</span></span>
+              </div>
+              <div class="cat-track">
+                <div class="cat-fill" style="width:${pct}%;background:${color}"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("") || `<p class="panel-meta">Sin gastos registrados en este período</p>`;
+    }
+
+    function renderMethods() {
+      const movs = getSortedMovs(false);
+      els.methodsBadge.textContent = state.period === "Anual" ? "Noviembre y diciembre" : `${state.period} 2026`;
+      const map = {};
+      let total = 0;
+      movs.forEach((m) => {
+        if (!map[m.metodo]) map[m.metodo] = { val: 0, count: 0 };
+        map[m.metodo].val += m.valor || 0;
+        map[m.metodo].count += 1;
+        total += m.valor || 0;
+      });
+      const sorted = Object.entries(map).sort((a, b) => b[1].val - a[1].val);
+      els.methodsGrid.innerHTML = sorted
+        .map(([name, info]) => {
+          const pct = total > 0 ? Math.round((info.val / total) * 100) : 0;
+          return `
+            <div class="method-row">
+              <div>
+                <div class="method-name">${name}</div>
+                <div class="method-meta">${info.count} ${info.count === 1 ? "compra" : "compras"} · ${pct}%</div>
+              </div>
+              <div class="method-amt">${fmtCOP(info.val)}</div>
+            </div>
+          `;
+        })
+        .join("") || `<p class="panel-meta">Sin movimientos detallados</p>`;
+    }
+
+    function renderRecentPreview() {
+      const prevAsc = state.sortAsc;
+      state.sortAsc = false;
+      const top5 = getSortedMovs(false).slice(0, 6);
+      state.sortAsc = prevAsc;
+
+      els.recentPurchases.innerHTML = top5
+        .map((m) => `
+          <div class="recent-row">
+            <span class="recent-date">${formatShortDate(m.fecha, m.mes)}</span>
+            <div>
+              <div class="recent-desc">${m.descripcion}</div>
+              <div class="recent-sub">${CAT_LABELS[m.categoria] || m.categoria} · ${m.metodo}</div>
+            </div>
+            <span class="recent-val">${fmtCOP(m.valor)}</span>
+          </div>
+        `)
+        .join("") || `<p class="panel-meta">Sin compras en este período</p>`;
+    }
+
+    function renderTimeline() {
+      const rows = getSortedMovs(true);
+      const total = rows.reduce((a, b) => a + (b.valor || 0), 0);
+      els.timelineSummary.innerHTML = `
+        <span>${rows.length} ${rows.length === 1 ? "compra encontrada" : "compras encontradas"}</span>
+        <strong>${fmtCOP(total)}</strong>
+      `;
+
+      if (rows.length === 0) {
+        els.timelineFeed.innerHTML = `<p class="panel-meta">No hay compras con estos filtros</p>`;
+        return;
+      }
+
+      // Group strictly by date (preserving sorted order)
+      const groups = [];
+      const groupMap = new Map();
+      rows.forEach((m) => {
+        const key = m.fecha ? m.fecha : `NO_DATE_${m.mes}`;
+        if (!groupMap.has(key)) {
+          const g = { key, fecha: m.fecha, mes: m.mes, items: [], subtotal: 0 };
+          groupMap.set(key, g);
+          groups.push(g);
+        }
+        const g = groupMap.get(key);
+        g.items.push(m);
+        g.subtotal += m.valor || 0;
+      });
+
+      els.timelineFeed.innerHTML = groups
+        .map((g) => `
+          <div class="day-group">
+            <div class="day-header">
+              <div class="day-title-wrap">
+                <span class="ledger-dot"></span>
+                <span class="day-title">${formatDayHeading(g.fecha, g.mes)}</span>
+                <span class="day-count">${g.items.length} ${g.items.length === 1 ? "item" : "items"}</span>
+              </div>
+              <span class="day-total">${fmtCOP(g.subtotal)}</span>
+            </div>
+            <div class="day-items">
+              ${g.items
+                .map((m) => {
+                  const color = CAT_COLORS[m.categoria] || "#6b7280";
+                  return `
+                    <div class="purchase-row">
+                      <span class="p-desc">${m.descripcion}</span>
+                      <span class="p-cat"><span class="cat-dot" style="background:${color}"></span>${CAT_LABELS[m.categoria] || m.categoria}</span>
+                      <span class="p-met">${m.metodo}</span>
+                      <span class="p-val">${fmtCOP(m.valor)}</span>
+                    </div>
+                  `;
+                })
+                .join("")}
             </div>
           </div>
-        `;
-      })
-      .join("") || `<p style="color:var(--muted);font-size:0.85rem">Sin gastos registrados en este período.</p>`;
-  }
+        `)
+        .join("");
+    }
 
-  function getFilteredMovs() {
-    const all = data.movimientos || [];
-    return all.filter((m) => {
-      if (state.period !== "Anual" && m.mes !== state.period) return false;
-      if (state.cat !== "ALL" && m.categoria !== state.cat) return false;
-      if (state.met !== "ALL" && m.metodo !== state.met) return false;
-      if (state.search && !m.descripcion.toLowerCase().includes(state.search.toLowerCase())) return false;
-      return true;
-    });
-  }
+    function renderAnnualTable() {
+      const meses = data.resumen_anual_2026 || [];
+      const sum = { comida: 0, compras: 0, casa: 0, gasolina: 0, fijos: 0, moto: 0, total: 0 };
+      els.annualBody.innerHTML = meses
+        .map((m) => {
+          const t = getMonthTotal(m);
+          sum.comida += m.comida || 0;
+          sum.compras += m.compras || 0;
+          sum.casa += m.casa || 0;
+          sum.gasolina += m.gasolina || 0;
+          sum.fijos += m.fijos || 0;
+          sum.moto += m.moto || 0;
+          sum.total += t;
+          return `
+            <tr>
+              <td>${m.mes}</td>
+              <td class="num">${fmtCOP(m.comida)}</td>
+              <td class="num">${fmtCOP(m.compras)}</td>
+              <td class="num">${fmtCOP(m.casa)}</td>
+              <td class="num">${fmtCOP(m.gasolina)}</td>
+              <td class="num">${fmtCOP(m.fijos)}</td>
+              <td class="num">${fmtCOP(m.moto)}</td>
+              <td class="num">${fmtCOP(t)}</td>
+            </tr>
+          `;
+        })
+        .join("");
 
-  function renderMethods() {
-    const movs = (data.movimientos || []).filter((m) => state.period === "Anual" || m.mes === state.period);
-    els.methodsBadge.textContent = state.period === "Anual" ? "Nov + Dic detallados" : state.period;
-    const map = {};
-    let total = 0;
-    movs.forEach((m) => {
-      map[m.metodo] = (map[m.metodo] || 0) + (m.valor || 0);
-      total += m.valor || 0;
-    });
-    const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
-    els.methodsGrid.innerHTML = sorted
-      .map(([name, val]) => {
-        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-        return `
-          <div class="method-pill">
-            <div class="m-name">${name}</div>
-            <div class="m-val">${fmtCOP(val)}</div>
-            <div class="m-pct">${pct}% del período</div>
-          </div>
-        `;
-      })
-      .join("") || `<p style="color:var(--muted);font-size:0.85rem">Sin movimientos detallados.</p>`;
-  }
-
-  function renderMovsTable() {
-    const rows = getFilteredMovs();
-    const sum = rows.reduce((a, b) => a + (b.valor || 0), 0);
-
-    els.movsBody.innerHTML = rows
-      .map((m) => {
-        const c = CAT_COLORS[m.categoria] || "#64748b";
-        return `
-          <tr>
-            <td>${m.fecha || m.mes}</td>
-            <td><strong>${m.descripcion}</strong></td>
-            <td><span class="pill" style="background:${c}22;color:${c}">${m.categoria}</span></td>
-            <td>${m.metodo}</td>
-            <td class="num"><strong>${fmtCOP(m.valor)}</strong></td>
-          </tr>
-        `;
-      })
-      .join("") || `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:20px">No hay movimientos con estos filtros.</td></tr>`;
-
-    els.tableFooter.innerHTML = `
-      <span>Mostrando ${rows.length} registro(s)</span>
-      <strong>Total filtrado: ${fmtCOP(sum)}</strong>
-    `;
-  }
-
-  function renderAnnualTable() {
-    const meses = data.resumen_anual_2026 || [];
-    els.annualBody.innerHTML = meses
-      .map((m) => `
+      els.annualFoot.innerHTML = `
         <tr>
-          <td><strong>${m.mes}</strong></td>
-          <td class="num">${fmtCOP(m.comida)}</td>
-          <td class="num">${fmtCOP(m.compras)}</td>
-          <td class="num">${fmtCOP(m.casa)}</td>
-          <td class="num">${fmtCOP(m.gasolina)}</td>
-          <td class="num">${fmtCOP(m.fijos)}</td>
-          <td class="num">${fmtCOP(m.moto)}</td>
-          <td class="num"><strong>${fmtCOP(getMonthTotal(m))}</strong></td>
+          <td>Total 2026</td>
+          <td class="num">${fmtCOP(sum.comida)}</td>
+          <td class="num">${fmtCOP(sum.compras)}</td>
+          <td class="num">${fmtCOP(sum.casa)}</td>
+          <td class="num">${fmtCOP(sum.gasolina)}</td>
+          <td class="num">${fmtCOP(sum.fijos)}</td>
+          <td class="num">${fmtCOP(sum.moto)}</td>
+          <td class="num">${fmtCOP(sum.total)}</td>
         </tr>
-      `)
-      .join("");
-  }
+      `;
+    }
 
-  function renderAll() {
-    renderKPIs();
-    renderMonthlyChart();
-    renderCategoryBreakdown();
-    renderMethods();
-    renderMovsTable();
-    renderAnnualTable();
-  }
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll(".view-pane").forEach((p) => p.classList.add("hidden"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll("[data-view]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.view === viewName)
+      );
+      updateHeader();
+    }
 
-  els.periodTabs.addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab");
-    if (!btn) return;
-    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-    btn.classList.add("active");
-    state.period = btn.dataset.period;
+    function setPeriod(period) {
+      state.period = period;
+      document.querySelectorAll("[data-period]").forEach((b) =>
+        b.classList.toggle("active", b.dataset.period === period)
+      );
+      renderAll();
+    }
+
+    function renderAll() {
+      updateHeader();
+      renderKPIs();
+      renderMonthlyChart();
+      renderCategories();
+      renderMethods();
+      renderRecentPreview();
+      renderTimeline();
+      renderAnnualTable();
+    }
+
+    document.querySelectorAll("[data-view]").forEach((btn) =>
+      btn.addEventListener("click", () => switchView(btn.dataset.view))
+    );
+
+    document.querySelectorAll("[data-period]").forEach((btn) =>
+      btn.addEventListener("click", () => setPeriod(btn.dataset.period))
+    );
+
+    els.btnSeeAllPurchases.addEventListener("click", () => switchView("compras"));
+
+    els.toggleAmante.addEventListener("change", () => {
+      state.includeAmante = els.toggleAmante.checked;
+      renderAll();
+    });
+
+    els.searchInput.addEventListener("input", () => {
+      state.search = els.searchInput.value;
+      renderTimeline();
+    });
+
+    els.filterCat.addEventListener("change", () => {
+      state.cat = els.filterCat.value;
+      renderTimeline();
+    });
+
+    els.filterMet.addEventListener("change", () => {
+      state.met = els.filterMet.value;
+      renderTimeline();
+    });
+
+    els.btnSortDate.addEventListener("click", () => {
+      state.sortAsc = !state.sortAsc;
+      els.btnSortDate.classList.toggle("asc", state.sortAsc);
+      els.sortDateLabel.textContent = state.sortAsc ? "Más antiguo" : "Más reciente";
+      renderTimeline();
+    });
+
+    els.btnLock.addEventListener("click", () => {
+      sessionStorage.removeItem("sm_pin_ok");
+      location.reload();
+    });
+
+    els.btnExportCsv.addEventListener("click", () => {
+      const rows = getSortedMovs(true);
+      const header = ["Mes", "Fecha", "Categoria", "Descripcion", "Metodo", "Valor"];
+      const csv = [
+        header.join(","),
+        ...rows.map((r) => [r.mes, r.fecha, r.categoria, `"${(r.descripcion || "").replace(/"/g, '""')}"`, r.metodo, r.valor].join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `finanzas_sergio_${state.period.toLowerCase()}.csv`;
+      a.click();
+    });
+
     renderAll();
-  });
-
-  els.toggleAmante.addEventListener("change", () => {
-    state.includeAmante = els.toggleAmante.checked;
-    renderAll();
-  });
-
-  els.searchInput.addEventListener("input", () => {
-    state.search = els.searchInput.value;
-    renderMovsTable();
-  });
-
-  els.filterCat.addEventListener("change", () => {
-    state.cat = els.filterCat.value;
-    renderMovsTable();
-  });
-
-  els.filterMet.addEventListener("change", () => {
-    state.met = els.filterMet.value;
-    renderMovsTable();
-  });
-
-  els.btnExportCsv.addEventListener("click", () => {
-    const rows = getFilteredMovs();
-    const header = ["Mes", "Fecha", "Categoria", "Descripcion", "Metodo", "Valor"];
-    const csv = [
-      header.join(","),
-      ...rows.map((r) => [r.mes, r.fecha, r.categoria, `"${(r.descripcion || "").replace(/"/g, '""')}"`, r.metodo, r.valor].join(","))
-    ].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `finanzas_sergio_${state.period.toLowerCase()}.csv`;
-    a.click();
-  });
-
-  renderAll();
   }
 })();
