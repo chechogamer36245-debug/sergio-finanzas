@@ -1,5 +1,5 @@
-const CACHE_NAME = 'sergio-finanzas-pin-v20261214185045';
-const ASSETS = ['./', './index.html', './styles.css', './app.js', './datos_cifrados.js', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'sergio-finanzas-v20261214185654';
+const ASSETS = ['./', './index.html', './styles.css', './app.js', './datos_sergio.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)));
