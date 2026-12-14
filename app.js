@@ -3,7 +3,9 @@
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
-  initDashboard(window.DATOS_SERGIO_PERSONAL);
+  if (window.DATOS_SERGIO_PERSONAL) {
+    initDashboard(window.DATOS_SERGIO_PERSONAL);
+  }
 
   function initDashboard(data) {
     if (!data) return;
