@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-15 16:27",
+    "ultima_actualizacion":  "2026-12-15 18:18",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {

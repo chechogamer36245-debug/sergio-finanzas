@@ -438,25 +438,10 @@
     const { annual, totals, avgMonthly, closedCount, total2026, periodMovs, methods, methodTotal, incomeTotal } = getAnalytics();
     els.syncMeta.textContent = `Actualizado ${BASE_DATA.ultima_actualizacion || ""}`;
 
-    els.heroLabel.textContent = state.period === "Anual" ? "Gasto total · Todo 2026" : `Gasto total · ${state.period} 2026`;
-    els.heroAmount.textContent = fmtCOP(totals.total);
-
     const nov = annual.find((m) => m.mes === "Noviembre");
     const oct = annual.find((m) => m.mes === "Octubre");
     els.heroMeta.className = "hero-meta";
-    if (state.period === "Diciembre") {
-      const net = incomeTotal - totals.total;
-      const sign = net >= 0 ? "+" : "-";
-      els.heroMeta.textContent = `Ingresos: ${fmtCOP(incomeTotal)} · Balance neto: ${state.privacy ? "••••" : `${sign}${fmtCOP(Math.abs(net))}`}`;
-      els.heroMeta.classList.add(net >= 0 ? "good" : "warn");
-    } else if (state.period === "Noviembre" && oct && nov) {
-      const diff = nov.total_personal - oct.total_personal;
-      const pct = oct.total_personal ? Math.round((diff / oct.total_personal) * 100) : 0;
-      els.heroMeta.textContent = `${diff <= 0 ? "" : "+"}${pct}% frente a octubre (${fmtCOP(oct.total_personal)})`;
-      els.heroMeta.classList.add(diff <= 0 ? "good" : "warn");
-    } else {
-      els.heroMeta.textContent = state.includeAmante ? "Incluye aportes a Restaurante Amante" : "Solo gastos personales";
-    }
+    els.heroAmount.classList.remove("val-pos", "val-neg");
 
     const cats = [
       ["FOOD", totals.comida],
@@ -468,23 +453,62 @@
     ].sort((a, b) => b[1] - a[1]);
     const topCat = cats[0] && cats[0][1] > 0 ? cats[0] : null;
 
-    els.subKpis.innerHTML = `
-      <article class="mini-kpi">
-        <div class="card-label">Promedio mensual</div>
-        <div class="mini-kpi-val tabular">${fmtCOP(avgMonthly)}</div>
-        <div class="mini-kpi-sub">${closedCount} meses cerrados</div>
-      </article>
-      <article class="mini-kpi">
-        <div class="card-label">Mayor categoría</div>
-        <div class="mini-kpi-val">${topCat ? escapeHtml(CAT_META[topCat[0]].label) : "—"}</div>
-        <div class="mini-kpi-sub tabular">${topCat ? `${fmtCOP(topCat[1])} (${totals.total ? Math.round((topCat[1] / totals.total) * 100) : 0}%)` : "Sin datos"}</div>
-      </article>
-      <article class="mini-kpi">
-        <div class="card-label">Acumulado 2026</div>
-        <div class="mini-kpi-val tabular">${fmtCOP(total2026)}</div>
-        <div class="mini-kpi-sub">${periodMovs.length} registros en vista</div>
-      </article>
-    `;
+    if (state.period === "Diciembre") {
+      const net = incomeTotal - totals.total;
+      const sign = net > 0 ? "+" : net < 0 ? "-" : "";
+      els.heroLabel.textContent = "Saldo disponible · Diciembre 2026";
+      els.heroAmount.textContent = state.privacy ? "••••" : `${sign}${fmtCOP(Math.abs(net))}`;
+      if (!state.privacy) {
+        if (net > 0) els.heroAmount.classList.add("val-pos");
+        else if (net < 0) els.heroAmount.classList.add("val-neg");
+      }
+      els.heroMeta.textContent = `Ingresos ${fmtCOP(incomeTotal)} − Egresos ${fmtCOP(totals.total)}`;
+      els.subKpis.innerHTML = `
+        <article class="mini-kpi">
+          <div class="card-label">Ingresos (Dic)</div>
+          <div class="mini-kpi-val tabular val-pos">${fmtCOP(incomeTotal)}</div>
+          <div class="mini-kpi-sub">Total recibido</div>
+        </article>
+        <article class="mini-kpi">
+          <div class="card-label">Egresos (Dic)</div>
+          <div class="mini-kpi-val tabular">${fmtCOP(totals.total)}</div>
+          <div class="mini-kpi-sub">${periodMovs.length} gastos descontados</div>
+        </article>
+        <article class="mini-kpi">
+          <div class="card-label">Mayor categoría</div>
+          <div class="mini-kpi-val">${topCat ? escapeHtml(CAT_META[topCat[0]].label) : "—"}</div>
+          <div class="mini-kpi-sub tabular">${topCat ? `${fmtCOP(topCat[1])} (${totals.total ? Math.round((topCat[1] / totals.total) * 100) : 0}%)` : "Sin datos"}</div>
+        </article>
+      `;
+    } else {
+      els.heroLabel.textContent = state.period === "Anual" ? "Gasto total · Todo 2026" : `Gasto total · ${state.period} 2026`;
+      els.heroAmount.textContent = fmtCOP(totals.total);
+      if (state.period === "Noviembre" && oct && nov) {
+        const diff = nov.total_personal - oct.total_personal;
+        const pct = oct.total_personal ? Math.round((diff / oct.total_personal) * 100) : 0;
+        els.heroMeta.textContent = `${diff <= 0 ? "" : "+"}${pct}% frente a octubre (${fmtCOP(oct.total_personal)})`;
+        els.heroMeta.classList.add(diff <= 0 ? "good" : "warn");
+      } else {
+        els.heroMeta.textContent = state.includeAmante ? "Incluye aportes a Restaurante Amante" : "Solo gastos personales";
+      }
+      els.subKpis.innerHTML = `
+        <article class="mini-kpi">
+          <div class="card-label">Promedio mensual</div>
+          <div class="mini-kpi-val tabular">${fmtCOP(avgMonthly)}</div>
+          <div class="mini-kpi-sub">${closedCount} meses cerrados</div>
+        </article>
+        <article class="mini-kpi">
+          <div class="card-label">Mayor categoría</div>
+          <div class="mini-kpi-val">${topCat ? escapeHtml(CAT_META[topCat[0]].label) : "—"}</div>
+          <div class="mini-kpi-sub tabular">${topCat ? `${fmtCOP(topCat[1])} (${totals.total ? Math.round((topCat[1] / totals.total) * 100) : 0}%)` : "Sin datos"}</div>
+        </article>
+        <article class="mini-kpi">
+          <div class="card-label">Acumulado 2026</div>
+          <div class="mini-kpi-val tabular">${fmtCOP(total2026)}</div>
+          <div class="mini-kpi-sub">${periodMovs.length} registros en vista</div>
+        </article>
+      `;
+    }
 
     // Monthly Flat Bars
     const maxVal = Math.max(...annual.map((m) => getMonthTotal(m)), 1);
