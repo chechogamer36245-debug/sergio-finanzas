@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-14 22:54",
+    "ultima_actualizacion":  "2026-12-14 22:55",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -173,7 +173,7 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "orden":  12,
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
-                                   "comida":  150480,
+                                   "comida":  219980,
                                    "compras":  79050,
                                    "casa":  136530,
                                    "gasolina":  45000,
@@ -181,8 +181,8 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  535960,
-                                   "total":  535960
+                                   "total_personal":  605460,
+                                   "total":  605460
                                }
                            ],
     "movimientos":  [
@@ -232,25 +232,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "436ec123-1420-81fd-85e2-f3ce1be8f316",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-01",
-                            "descripcion":  "Helado",
-                            "valor":  10000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "436ec123-1420-81fa-9fee-cd4eae3aff03",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-03",
-                            "descripcion":  "Helado Ara",
-                            "valor":  4000,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "434ec123-1420-8191-b321-f5df90d691f9",
+                            "id":  "437ec123-1420-81bc-9c9d-fc8cdf752665",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-04",
@@ -259,7 +241,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "433ec123-1420-8139-aa51-ec679472a797",
+                            "id":  "436ec123-1420-81fd-85e2-f3ce1be8f316",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-14",
+                            "descripcion":  "Cena Mes Dani",
+                            "valor":  69500,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "436ec123-1420-81fa-9fee-cd4eae3aff03",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-01",
+                            "descripcion":  "Helado",
+                            "valor":  10000,
+                            "metodo":  "Bancolombia"
+                        },
+                        {
+                            "id":  "434ec123-1420-8191-b321-f5df90d691f9",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-04",
@@ -268,7 +268,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "431ec123-1420-8134-b781-f1c18595fb9c",
+                            "id":  "433ec123-1420-8139-aa51-ec679472a797",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-06",
@@ -277,7 +277,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "430ec123-1420-81e2-813b-dac79452e095",
+                            "id":  "431ec123-1420-8134-b781-f1c18595fb9c",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-08",
@@ -286,7 +286,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "430ec123-1420-81b2-833d-c4f341239869",
+                            "id":  "430ec123-1420-81e2-813b-dac79452e095",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-08",
@@ -295,7 +295,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "430ec123-1420-8151-ba2c-d16235b19e9c",
+                            "id":  "430ec123-1420-81b2-833d-c4f341239869",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-09",
@@ -304,7 +304,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "430ec123-1420-810d-91e4-dcbac05ff79f",
+                            "id":  "430ec123-1420-8151-ba2c-d16235b19e9c",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-11",
@@ -313,7 +313,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Transferencia"
                         },
                         {
-                            "id":  "42eec123-1420-8196-bf94-f7714e7c5332",
+                            "id":  "430ec123-1420-810d-91e4-dcbac05ff79f",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-11",
@@ -322,7 +322,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "42eec123-1420-81c1-b7a3-d92ede6be28f",
+                            "id":  "42eec123-1420-8196-bf94-f7714e7c5332",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-13",
@@ -331,13 +331,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Transferencia"
                         },
                         {
-                            "id":  "427ec123-1420-801b-9f23-c9c31b6e0c21",
+                            "id":  "42eec123-1420-81c1-b7a3-d92ede6be28f",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-13",
                             "descripcion":  "D1: Crispetas dulces",
                             "valor":  3750,
                             "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "427ec123-1420-801b-9f23-c9c31b6e0c21",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-03",
+                            "descripcion":  "Helado Ara",
+                            "valor":  4000,
+                            "metodo":  "Crédito"
                         },
                         {
                             "id":  "436ec123-1420-8158-b687-fc9f24092003",
