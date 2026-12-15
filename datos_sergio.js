@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-14 22:53",
+    "ultima_actualizacion":  "2026-12-14 22:54",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,29 +174,20 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  150480,
-                                   "compras":  76550,
+                                   "compras":  79050,
                                    "casa":  136530,
                                    "gasolina":  45000,
                                    "fijos":  124900,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  533460,
-                                   "total":  533460
+                                   "total_personal":  535960,
+                                   "total":  535960
                                }
                            ],
     "movimientos":  [
                         {
-                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-01",
-                            "descripcion":  "Juego de pádel",
-                            "valor":  17000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
+                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-02",
@@ -205,7 +196,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
+                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-14",
+                            "descripcion":  "Parqueadero",
+                            "valor":  2500,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-04",
@@ -214,13 +214,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-13",
                             "descripcion":  "D1: Condones Durex",
                             "valor":  10550,
                             "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-01",
+                            "descripcion":  "Juego de pádel",
+                            "valor":  17000,
+                            "metodo":  "Bancolombia"
                         },
                         {
                             "id":  "436ec123-1420-81fd-85e2-f3ce1be8f316",
