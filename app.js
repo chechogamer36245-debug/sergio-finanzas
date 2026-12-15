@@ -31,8 +31,8 @@
   const LS_KEY_LOCAL_INCOMES = "sm_fintech_v2_local_incomes";
   const LS_KEY_THEME = "sm_fintech_v2_theme";
   const LS_KEY_PRIVACY = "sm_fintech_v2_privacy";
-  const LS_KEY_BLOCK_ORDER = "sm_fintech_v2_block_order";
-  const DEFAULT_BLOCK_ORDER = ["reciente", "flujo", "categorias", "metodos"];
+  const LS_KEY_BLOCK_ORDER = "sm_fintech_v3_block_order";
+  const DEFAULT_BLOCK_ORDER = ["reciente", "categorias", "flujo", "metodos"];
 
   function loadLocalList(key, field) {
     try {
