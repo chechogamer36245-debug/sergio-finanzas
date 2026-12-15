@@ -272,7 +272,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 .view {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 /* ---------------- CARDS & HIERARCHY ---------------- */
@@ -761,8 +761,16 @@ tfoot td {
 @media (max-width: 720px) {
   .desktop-nav, .hide-sm { display: none; }
   .topbar-inner { padding: 0 14px; }
-  .container { padding: 16px 12px 88px; gap: 14px; }
-  .card { padding: 16px; }
+  .container { padding: 18px 14px 92px; gap: 20px; }
+  .view { gap: 20px; }
+  .dashboard-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+  .hero-grid { gap: 16px; }
+  .card { padding: 18px; }
   .hero-amount { font-size: 30px; }
   .sub-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .mini-kpi:last-child { grid-column: 1 / -1; }
@@ -909,7 +917,8 @@ tfoot td {
 .dashboard-stack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 24px;
+  margin-top: 24px;
 }
 .dash-block[data-block="reciente"],
 .dash-block[data-block="flujo"] {
@@ -944,5 +953,10 @@ tfoot td {
 .move-btn:hover { background-color: var(--surface-hover); border-color: var(--accent); }
 
 @media (max-width: 920px) {
-  .dashboard-stack { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
 }

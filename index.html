@@ -109,15 +109,6 @@
           <div class="sub-kpi-grid" id="subKpis"></div>
         </section>
 
-        <!-- Customizable Dashboard Blocks (default: Actividad reciente first!) -->
-        <div class="dashboard-blocks-bar">
-          <span class="muted">Organización del resumen</span>
-          <div class="blocks-bar-actions">
-            <button type="button" class="text-btn hidden" id="btnResetOrder">Restaurar orden</button>
-            <button type="button" class="btn-outline btn-sm" id="btnToggleReorder">Reorganizar</button>
-          </div>
-        </div>
-
         <div class="dashboard-stack" id="dashboardBlocks">
           <article class="card dash-block" data-block="reciente">
             <div class="card-head">
@@ -125,13 +116,7 @@
                 <h2>Actividad reciente</h2>
                 <p class="muted">Orden cronológico por fecha</p>
               </div>
-              <div class="block-head-right">
-                <div class="reorder-ctrls hidden">
-                  <button type="button" class="move-btn" data-move="up" title="Subir" aria-label="Subir bloque">↑</button>
-                  <button type="button" class="move-btn" data-move="down" title="Bajar" aria-label="Bajar bloque">↓</button>
-                </div>
-                <button type="button" class="text-btn" id="btnGoMovs">Ver todos</button>
-              </div>
+              <button type="button" class="text-btn" id="btnGoMovs">Ver todos</button>
             </div>
             <div class="recent-feed" id="recentFeed"></div>
           </article>
@@ -142,13 +127,7 @@
                 <h2>Flujo mensual 2026</h2>
                 <p class="muted" id="chartSub">Solo gastos personales</p>
               </div>
-              <div class="block-head-right">
-                <div class="reorder-ctrls hidden">
-                  <button type="button" class="move-btn" data-move="up" title="Subir" aria-label="Subir bloque">↑</button>
-                  <button type="button" class="move-btn" data-move="down" title="Bajar" aria-label="Bajar bloque">↓</button>
-                </div>
-                <span class="meta-mono tabular" id="chartPeak"></span>
-              </div>
+              <span class="meta-mono tabular" id="chartPeak"></span>
             </div>
             <div class="flat-bars" id="monthlyChart"></div>
           </article>
@@ -159,10 +138,6 @@
                 <h2>Distribución por categoría</h2>
                 <p class="muted" id="catSub">Diciembre 2026</p>
               </div>
-              <div class="reorder-ctrls hidden">
-                <button type="button" class="move-btn" data-move="up" title="Subir" aria-label="Subir bloque">↑</button>
-                <button type="button" class="move-btn" data-move="down" title="Bajar" aria-label="Bajar bloque">↓</button>
-              </div>
             </div>
             <div class="micro-list" id="categoryList"></div>
           </article>
@@ -172,10 +147,6 @@
               <div>
                 <h2>Métodos de pago</h2>
                 <p class="muted" id="methodsSub">Desglose del período</p>
-              </div>
-              <div class="reorder-ctrls hidden">
-                <button type="button" class="move-btn" data-move="up" title="Subir" aria-label="Subir bloque">↑</button>
-                <button type="button" class="move-btn" data-move="down" title="Bajar" aria-label="Bajar bloque">↓</button>
               </div>
             </div>
             <div class="methods-list" id="methodsList"></div>
