@@ -28,22 +28,23 @@
 
   // ---------------- LOCAL OPTIMISTIC STORE ----------------
   const LS_KEY_LOCAL_MOVS = "sm_fintech_v2_local_movs";
+  const LS_KEY_LOCAL_INCOMES = "sm_fintech_v2_local_incomes";
   const LS_KEY_THEME = "sm_fintech_v2_theme";
   const LS_KEY_PRIVACY = "sm_fintech_v2_privacy";
 
-  function loadLocalMovs() {
+  function loadLocalList(key, field) {
     try {
-      const parsed = JSON.parse(localStorage.getItem(LS_KEY_LOCAL_MOVS) || "[]");
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
       if (!Array.isArray(parsed)) return [];
-      return parsed.filter((m) => m && typeof m.id === "string" && Number.isFinite(Number(m.valor)));
+      return parsed.filter((m) => m && typeof m.id === "string" && Number.isFinite(Number(m[field])));
     } catch {
       return [];
     }
   }
 
-  function saveLocalMovs(list) {
+  function saveLocalList(key, list) {
     try {
-      localStorage.setItem(LS_KEY_LOCAL_MOVS, JSON.stringify(list));
+      localStorage.setItem(key, JSON.stringify(list));
     } catch {
       // ignore storage quota errors
     }
@@ -74,9 +75,14 @@
     cat: "ALL",
     met: "ALL",
     sortAsc: false,
-    localMovs: loadLocalMovs(),
+    localMovs: loadLocalList(LS_KEY_LOCAL_MOVS, "valor"),
+    localIncomes: loadLocalList(LS_KEY_LOCAL_INCOMES, "cotizacion"),
     dataVersion: 1,
+    quickType: "gasto",
     selectedQuickCat: "FOOD",
+    selectedIncomeStatus: "Pagado",
+    incomeSearch: "",
+    incomeStatusFilter: "ALL",
     lastUndoAction: null
   };
 
@@ -140,7 +146,7 @@
         targetMonth.total += lm.valor;
       });
 
-      return { annual, allMovs };
+      return { annual, allMovs, allIncomes: [...state.localIncomes, ...(BASE_DATA.ingresos || [])] };
     });
   }
 
@@ -199,7 +205,17 @@
       });
       const methods = Object.entries(methodMap).sort((a, b) => b[1].val - a[1].val);
 
-      return { annual, totals, avgMonthly, closedCount: closedMonths.length, total2026, periodMovs, methods, methodTotal };
+      const { allIncomes } = getMergedData();
+      let incomePaid = 0;
+      let incomePending = 0;
+      allIncomes.forEach((inc) => {
+        const val = Number(inc.cotizacion || 0);
+        if ((inc.estado || "").toLowerCase() === "pendiente") incomePending += val;
+        else incomePaid += val;
+      });
+      const incomeTotal = incomePaid + incomePending;
+
+      return { annual, totals, avgMonthly, closedCount: closedMonths.length, total2026, periodMovs, methods, methodTotal, allIncomes, incomeTotal, incomePaid, incomePending };
     });
   }
 
@@ -308,6 +324,16 @@
     quickAddModal: document.getElementById("quickAddModal"),
     btnCloseModal: document.getElementById("btnCloseModal"),
     quickAddForm: document.getElementById("quickAddForm"),
+    quickTypeToggle: document.getElementById("quickTypeToggle"),
+    gastoFields: document.getElementById("gastoFields"),
+    ingresoFields: document.getElementById("ingresoFields"),
+    incomeStatusPicker: document.getElementById("incomeStatusPicker"),
+    btnSubmitQuick: document.getElementById("btnSubmitQuick"),
+    incomeKpis: document.getElementById("incomeKpis"),
+    incomeList: document.getElementById("incomeList"),
+    btnAddIncomeDirect: document.getElementById("btnAddIncomeDirect"),
+    searchIncome: document.getElementById("searchIncome"),
+    filterIncomeStatus: document.getElementById("filterIncomeStatus"),
     inputAmount: document.getElementById("inputAmount"),
     catPicker: document.getElementById("catPicker"),
     inputDesc: document.getElementById("inputDesc"),
@@ -351,7 +377,7 @@
 
   // ---------------- RENDERERS ----------------
   function renderSummary() {
-    const { annual, totals, avgMonthly, closedCount, total2026, periodMovs, methods, methodTotal } = getAnalytics();
+    const { annual, totals, avgMonthly, closedCount, total2026, periodMovs, methods, methodTotal, incomeTotal } = getAnalytics();
     els.syncMeta.textContent = `Actualizado ${BASE_DATA.ultima_actualizacion || ""}`;
 
     els.heroLabel.textContent = state.period === "Anual" ? "Gasto total · Todo 2026" : `Gasto total · ${state.period} 2026`;
@@ -360,8 +386,11 @@
     const nov = annual.find((m) => m.mes === "Noviembre");
     const oct = annual.find((m) => m.mes === "Octubre");
     els.heroMeta.className = "hero-meta";
-    if (state.period === "Diciembre" && nov) {
-      els.heroMeta.textContent = `Noviembre cerró en ${fmtCOP(nov.total_personal)} · ${periodMovs.length} movimientos`;
+    if (state.period === "Diciembre") {
+      const net = incomeTotal - totals.total;
+      const sign = net >= 0 ? "+" : "-";
+      els.heroMeta.textContent = `Ingresos: ${fmtCOP(incomeTotal)} · Balance neto: ${state.privacy ? "••••" : `${sign}${fmtCOP(Math.abs(net))}`}`;
+      els.heroMeta.classList.add(net >= 0 ? "good" : "warn");
     } else if (state.period === "Noviembre" && oct && nov) {
       const diff = nov.total_personal - oct.total_personal;
       const pct = oct.total_personal ? Math.round((diff / oct.total_personal) * 100) : 0;
@@ -622,9 +651,85 @@
     `;
   }
 
+  function renderIngresos() {
+    const { allIncomes, incomeTotal, incomePaid, incomePending, annual } = getAnalytics();
+    const dic = annual.find((m) => m.mes === "Diciembre");
+    const gastoDic = dic ? dic.total_personal : 0;
+    const netDic = incomeTotal - gastoDic;
+    const netSign = netDic >= 0 ? "+" : "-";
+
+    els.incomeKpis.innerHTML = `
+      <article class="mini-kpi">
+        <div class="card-label">Ingresos diciembre</div>
+        <div class="mini-kpi-val tabular val-pos">${fmtCOP(incomeTotal)}</div>
+        <div class="mini-kpi-sub">${allIncomes.length} ${allIncomes.length === 1 ? "registro" : "registros"}</div>
+      </article>
+      <article class="mini-kpi">
+        <div class="card-label">Cobrado / Pendiente</div>
+        <div class="mini-kpi-val tabular">${fmtCOP(incomePaid)}</div>
+        <div class="mini-kpi-sub tabular">Por cobrar: ${fmtCOP(incomePending)}</div>
+      </article>
+      <article class="mini-kpi">
+        <div class="card-label">Balance neto (Dic)</div>
+        <div class="mini-kpi-val tabular ${netDic >= 0 ? "val-pos" : "val-neg"}">${state.privacy ? "••••" : `${netSign}${fmtCOP(Math.abs(netDic))}`}</div>
+        <div class="mini-kpi-sub tabular">Gastos: ${fmtCOP(gastoDic)}</div>
+      </article>
+    `;
+
+    const q = state.incomeSearch.toLowerCase();
+    const filtered = allIncomes
+      .filter((inc) => {
+        if (state.incomeStatusFilter !== "ALL" && (inc.estado || "Pagado") !== state.incomeStatusFilter) return false;
+        if (q) {
+          const hay = `${inc.cliente || ""} ${inc.empresa || ""} ${inc.trabajo || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .slice()
+      .sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+
+    if (filtered.length === 0) {
+      els.incomeList.innerHTML = `
+        <div class="empty-state" style="border:none">
+          <h3>Sin ingresos registrados</h3>
+          <p>Registra un ingreso o sincronízalo desde tu tabla INGRESOS DICIEMBRE en Notion.</p>
+          <button type="button" class="btn-primary" data-action="quick-add-income">Registrar ingreso</button>
+        </div>
+      `;
+      return;
+    }
+
+    els.incomeList.innerHTML = filtered
+      .map((inc) => {
+        const isPending = (inc.estado || "").toLowerCase() === "pendiente";
+        const statusLabel = inc.estado || "Pagado";
+        const metaParts = [
+          inc.fecha ? formatShortDate(inc.fecha, "Diciembre") : "Sin fecha",
+          inc.trabajo || inc.empresa || "Ingreso personal",
+          inc.metodo || "Bancolombia"
+        ];
+        if (inc.isLocal) metaParts.push("Local");
+        return `
+          <div class="income-row">
+            <div>
+              <div class="inc-title">${escapeHtml(inc.cliente || inc.empresa || "Ingreso")}</div>
+              <div class="inc-sub">${metaParts.map((p) => `<span>${escapeHtml(p)}</span>`).join("<span>·</span>")}</div>
+            </div>
+            <div class="inc-right">
+              <div class="inc-amt tabular">+${fmtCOP(inc.cotizacion)}</div>
+              <span class="status-tag ${isPending ? "pending" : "paid"}">${escapeHtml(statusLabel)}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   function renderAll() {
     renderSummary();
     renderMovimientos();
+    renderIngresos();
     renderAnnual();
   }
 
@@ -640,7 +745,20 @@
     if (view === "movimientos") renderVirtualSlice();
   }
 
-  function openQuickAdd() {
+  function setQuickType(type) {
+    state.quickType = type === "ingreso" ? "ingreso" : "gasto";
+    const isInc = state.quickType === "ingreso";
+    els.quickTypeToggle.querySelectorAll(".type-btn").forEach((b) =>
+      b.classList.toggle("active", b.dataset.qtype === state.quickType)
+    );
+    els.gastoFields.classList.toggle("hidden", isInc);
+    els.ingresoFields.classList.toggle("hidden", !isInc);
+    els.inputDesc.placeholder = isInc ? "Cliente o concepto (ej. Amante, Freelance)" : "Nota opcional (ej. Café, D1)";
+    els.btnSubmitQuick.textContent = isInc ? "Guardar ingreso" : "Guardar gasto";
+  }
+
+  function openQuickAdd(defaultType = "gasto") {
+    setQuickType(defaultType);
     els.formError.textContent = "";
     els.inputAmount.value = "";
     els.inputDesc.value = "";
@@ -684,8 +802,36 @@
   });
 
   els.btnGoMovs.addEventListener("click", () => switchView("movimientos"));
-  els.btnOpenQuickAdd.addEventListener("click", openQuickAdd);
+  els.btnOpenQuickAdd.addEventListener("click", () => openQuickAdd(state.view === "ingresos" ? "ingreso" : "gasto"));
+  if (els.btnAddIncomeDirect) els.btnAddIncomeDirect.addEventListener("click", () => openQuickAdd("ingreso"));
   els.btnCloseModal.addEventListener("click", closeQuickAdd);
+
+  els.quickTypeToggle.addEventListener("click", (e) => {
+    const b = e.target.closest(".type-btn");
+    if (b && b.dataset.qtype) setQuickType(b.dataset.qtype);
+  });
+
+  els.incomeStatusPicker.addEventListener("click", (e) => {
+    const chip = e.target.closest(".cat-chip");
+    if (!chip) return;
+    state.selectedIncomeStatus = chip.dataset.status;
+    els.incomeStatusPicker.querySelectorAll(".cat-chip").forEach((c) =>
+      c.classList.toggle("active", c === chip)
+    );
+  });
+
+  if (els.searchIncome) {
+    els.searchIncome.addEventListener("input", () => {
+      state.incomeSearch = sanitizeText(els.searchIncome.value, 60);
+      renderIngresos();
+    });
+  }
+  if (els.filterIncomeStatus) {
+    els.filterIncomeStatus.addEventListener("change", () => {
+      state.incomeStatusFilter = els.filterIncomeStatus.value;
+      renderIngresos();
+    });
+  }
   els.quickAddModal.addEventListener("click", (e) => {
     if (e.target === els.quickAddModal) closeQuickAdd();
   });
@@ -716,12 +862,41 @@
       return;
     }
 
-    const cat = CAT_META[state.selectedQuickCat] ? state.selectedQuickCat : "FOOD";
     const descRaw = sanitizeText(els.inputDesc.value, 80);
-    const desc = descRaw || CAT_META[cat].label;
     const method = sanitizeText(els.inputMethod.value, 30) || "Bancolombia";
     const today = new Date();
     const isoDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+    if (state.quickType === "ingreso") {
+      const newInc = {
+        id: `local_inc_${Date.now()}`,
+        cliente: descRaw || "Ingreso personal",
+        empresa: "",
+        trabajo: descRaw || "Ingreso registrado",
+        cotizacion: amount,
+        fecha: isoDate,
+        metodo: method,
+        estado: state.selectedIncomeStatus || "Pagado",
+        isLocal: true
+      };
+      state.localIncomes = [newInc, ...state.localIncomes];
+      saveLocalList(LS_KEY_LOCAL_INCOMES, state.localIncomes);
+      invalidateMemo();
+      closeQuickAdd();
+      renderAll();
+
+      showToast(`Ingreso guardado: ${newInc.cliente} (+${fmtCOP(amount)})`, () => {
+        state.localIncomes = state.localIncomes.filter((i) => i.id !== newInc.id);
+        saveLocalList(LS_KEY_LOCAL_INCOMES, state.localIncomes);
+        invalidateMemo();
+        renderAll();
+        showToast("Ingreso deshecho");
+      });
+      return;
+    }
+
+    const cat = CAT_META[state.selectedQuickCat] ? state.selectedQuickCat : "FOOD";
+    const desc = descRaw || CAT_META[cat].label;
 
     const newItem = {
       id: `local_${Date.now()}`,
@@ -736,14 +911,14 @@
 
     // Optimistic update immediately
     state.localMovs = [newItem, ...state.localMovs];
-    saveLocalMovs(state.localMovs);
+    saveLocalList(LS_KEY_LOCAL_MOVS, state.localMovs);
     invalidateMemo();
     closeQuickAdd();
     renderAll();
 
     showToast(`Guardado: ${desc} (${fmtCOP(amount)})`, () => {
       state.localMovs = state.localMovs.filter((m) => m.id !== newItem.id);
-      saveLocalMovs(state.localMovs);
+      saveLocalList(LS_KEY_LOCAL_MOVS, state.localMovs);
       invalidateMemo();
       renderAll();
       showToast("Movimiento deshecho");
@@ -762,7 +937,8 @@
   document.body.addEventListener("click", (e) => {
     const actionBtn = e.target.closest("[data-action]");
     if (!actionBtn) return;
-    if (actionBtn.dataset.action === "quick-add") openQuickAdd();
+    if (actionBtn.dataset.action === "quick-add") openQuickAdd("gasto");
+    if (actionBtn.dataset.action === "quick-add-income") openQuickAdd("ingreso");
     if (actionBtn.dataset.action === "clear-filters") {
       state.search = "";
       state.cat = "ALL";
