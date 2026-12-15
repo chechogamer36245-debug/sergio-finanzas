@@ -1,178 +1,182 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0e0f11" />
+  <meta name="theme-color" content="#0B0B0C" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Sergio Finanzas" />
-  <title>Finanzas Personales — Sergio Monsalve</title>
+  <title>Sergio Monsalve — Finanzas Personales</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Main App Shell -->
-  <div class="app-layout" id="appShell">
-    <aside class="sidebar">
-      <div class="sidebar-brand">
-        <span class="brand-mark">SM</span>
-        <div>
-          <div class="brand-title">Sergio Monsalve</div>
-          <div class="brand-meta" id="syncStamp">Cuenta personal</div>
+  <div class="shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark">SM</div>
+          <div>
+            <div class="brand-name">Sergio Monsalve</div>
+            <div class="brand-meta" id="syncMeta">Sincronizado con Notion</div>
+          </div>
         </div>
-      </div>
 
-      <nav class="side-nav" id="viewTabs" aria-label="Secciones">
-        <button type="button" class="nav-item active" data-view="dashboard">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
-            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
-            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
-          </svg>
-          <span>Dashboard</span>
-        </button>
-        <button type="button" class="nav-item" data-view="compras">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6"></line>
-            <line x1="8" y1="12" x2="21" y2="12"></line>
-            <line x1="8" y1="18" x2="21" y2="18"></line>
-            <line x1="3" y1="6" x2="3.01" y2="6"></line>
-            <line x1="3" y1="12" x2="3.01" y2="12"></line>
-            <line x1="3" y1="18" x2="3.01" y2="18"></line>
-          </svg>
-          <span>Compras por fecha</span>
-        </button>
-        <button type="button" class="nav-item" data-view="anual">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span>Resumen 2026</span>
-        </button>
-      </nav>
+        <nav class="desktop-nav" aria-label="Vistas principales">
+          <button type="button" class="nav-link active" data-view="resumen">Resumen</button>
+          <button type="button" class="nav-link" data-view="movimientos">Movimientos</button>
+          <button type="button" class="nav-link" data-view="anual">Anual 2026</button>
+        </nav>
 
-      <div class="sidebar-section">
-        <div class="sidebar-label">Período</div>
-        <div class="period-list" id="periodTabs">
-          <button type="button" class="period-btn active" data-period="Diciembre">Diciembre 2026</button>
-          <button type="button" class="period-btn" data-period="Noviembre">Noviembre 2026</button>
-          <button type="button" class="period-btn" data-period="Anual">Todo 2026</button>
-        </div>
-      </div>
-
-      <div class="sidebar-footer">
-        <label class="switch-row">
-          <input type="checkbox" id="toggleAmante" />
-          <span>Incluir aportes Amante</span>
-        </label>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <header class="page-header">
-        <div>
-          <h1 id="pageTitle">Diciembre 2026</h1>
-          <p class="page-sub" id="pageSub">Resumen de gastos personales sincronizado con Notion</p>
-        </div>
-        <div class="header-actions">
-          <button type="button" class="btn-secondary" id="btnExportCsv">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn" id="btnPrivacy" title="Modo Privacidad (ocultar saldos)" aria-pressed="false">
+            <svg id="iconEyeOpen" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
             </svg>
-            <span>Exportar CSV</span>
+            <svg id="iconEyeOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <span class="hide-sm">Privacidad</span>
+          </button>
+
+          <button type="button" class="icon-btn" id="btnTheme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="iconMoon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="btn-primary" id="btnOpenQuickAdd">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Nuevo</span>
           </button>
         </div>
-      </header>
-
-      <!-- Mobile Period Strip -->
-      <div class="mobile-controls" id="mobilePeriodStrip">
-        <button type="button" class="m-pill active" data-period="Diciembre">Diciembre</button>
-        <button type="button" class="m-pill" data-period="Noviembre">Noviembre</button>
-        <button type="button" class="m-pill" data-period="Anual">Todo 2026</button>
       </div>
+    </header>
 
-      <!-- VIEW 1: DASHBOARD -->
-      <div class="view-pane" id="view-dashboard">
-        <section class="kpi-row" id="kpiGrid"></section>
+    <!-- Main Container -->
+    <main class="container">
+      <!-- Period Controls Bar -->
+      <section class="controls-bar">
+        <div class="segmented" id="periodControls" role="tablist" aria-label="Período">
+          <button type="button" class="seg-btn active" data-period="Diciembre">Diciembre</button>
+          <button type="button" class="seg-btn" data-period="Noviembre">Noviembre</button>
+          <button type="button" class="seg-btn" data-period="Anual">Todo 2026</button>
+        </div>
+        <div class="controls-right">
+          <label class="inline-check">
+            <input type="checkbox" id="toggleAmante" />
+            <span>Incluir Amante</span>
+          </label>
+          <button type="button" class="btn-outline" id="btnExportCsv">Exportar CSV</button>
+        </div>
+      </section>
 
-        <section class="dashboard-split">
-          <article class="panel panel-wide">
-            <div class="panel-head">
-              <div>
-                <h2>Evolución mensual 2026</h2>
-                <p class="panel-meta" id="chartModeLabel">Solo gastos personales</p>
-              </div>
-              <span class="mono-meta" id="chartPeakLabel"></span>
-            </div>
-            <div class="bar-chart" id="monthlyChart"></div>
+      <!-- VIEW 1: RESUMEN (EXECUTIVE DASHBOARD) -->
+      <div class="view" id="view-resumen">
+        <!-- Hero Balance Card + Secondary KPIs -->
+        <section class="hero-grid">
+          <article class="card hero-card">
+            <div class="card-label" id="heroLabel">Gasto total · Diciembre 2026</div>
+            <div class="hero-amount tabular" id="heroAmount">$0</div>
+            <div class="hero-meta" id="heroMeta"></div>
           </article>
 
-          <article class="panel panel-narrow">
-            <div class="panel-head">
+          <div class="sub-kpi-grid" id="subKpis"></div>
+        </section>
+
+        <!-- Clean Flat Bar Chart + Category Micro-Bars -->
+        <section class="split-grid">
+          <article class="card">
+            <div class="card-head">
               <div>
-                <h2>Por categoría</h2>
-                <p class="panel-meta" id="catPeriodBadge">Diciembre</p>
+                <h2>Flujo mensual 2026</h2>
+                <p class="muted" id="chartSub">Solo gastos personales</p>
+              </div>
+              <span class="meta-mono tabular" id="chartPeak"></span>
+            </div>
+            <div class="flat-bars" id="monthlyChart"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Distribución por categoría</h2>
+                <p class="muted" id="catSub">Diciembre 2026</p>
               </div>
             </div>
-            <div class="cat-list" id="categoryBars"></div>
+            <div class="micro-list" id="categoryList"></div>
           </article>
         </section>
 
-        <section class="dashboard-split-equal">
-          <article class="panel">
-            <div class="panel-head">
+        <!-- Payment Methods + Recent Chronological Feed -->
+        <section class="split-grid-alt">
+          <article class="card">
+            <div class="card-head">
               <div>
                 <h2>Métodos de pago</h2>
-                <p class="panel-meta" id="methodsBadge">Movimientos registrados</p>
+                <p class="muted" id="methodsSub">Desglose del período</p>
               </div>
             </div>
-            <div class="methods-list" id="methodsGrid"></div>
+            <div class="methods-list" id="methodsList"></div>
           </article>
 
-          <article class="panel">
-            <div class="panel-head">
+          <article class="card">
+            <div class="card-head">
               <div>
-                <h2>Últimas compras</h2>
-                <p class="panel-meta">Ordenadas por fecha reciente</p>
+                <h2>Actividad reciente</h2>
+                <p class="muted">Orden cronológico por fecha</p>
               </div>
-              <button type="button" class="link-btn" id="btnSeeAllPurchases">Ver todo</button>
+              <button type="button" class="text-btn" id="btnGoMovs">Ver todos</button>
             </div>
-            <div class="recent-list" id="recentPurchases"></div>
+            <div class="recent-feed" id="recentFeed"></div>
           </article>
         </section>
       </div>
 
-      <!-- VIEW 2: COMPRAS POR FECHA -->
-      <div class="view-pane hidden" id="view-compras">
-        <section class="panel">
-          <div class="toolbar">
-            <div class="search-box">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- VIEW 2: MOVIMIENTOS (VIRTUALIZED CHRONOLOGICAL LIST) -->
+      <div class="view hidden" id="view-movimientos">
+        <section class="card">
+          <div class="filter-bar">
+            <div class="search-field">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="search" id="searchInput" placeholder="Buscar" aria-label="Buscar compra" />
+              <input type="search" id="searchInput" placeholder="Buscar movimiento" maxlength="60" />
             </div>
-            <select id="filterCat" aria-label="Categoría">
+            <select id="filterCat" aria-label="Filtrar categoría">
               <option value="ALL">Categoría: todas</option>
-              <option value="FOOD">Comida (FOOD)</option>
+              <option value="FOOD">Comida</option>
               <option value="COMPRAS">Compras</option>
               <option value="CASA">Casa</option>
               <option value="FIJOS MIOS">Fijos</option>
               <option value="GASOLINA">Gasolina</option>
             </select>
-            <select id="filterMet" aria-label="Método de pago">
+            <select id="filterMet" aria-label="Filtrar método">
               <option value="ALL">Método: todos</option>
               <option value="Bancolombia">Bancolombia</option>
               <option value="Efectivo">Efectivo</option>
@@ -180,29 +184,33 @@
               <option value="Nequi">Nequi</option>
               <option value="Nu">Nu</option>
             </select>
-            <button type="button" class="btn-sort" id="btnSortDate" title="Cambiar orden cronológico">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-              <span id="sortDateLabel">Más reciente</span>
+            <button type="button" class="btn-outline" id="btnSortOrder">
+              <span id="sortLabel">Más reciente</span>
             </button>
           </div>
 
-          <div class="summary-strip" id="timelineSummary"></div>
-          <div class="timeline-feed" id="timelineFeed"></div>
+          <div class="list-summary" id="listSummary"></div>
+
+          <!-- Virtualized Viewport -->
+          <div class="virtual-viewport" id="virtualViewport" tabindex="0" aria-label="Lista cronológica de movimientos">
+            <div class="virtual-spacer" id="virtualSpacer">
+              <div class="virtual-content" id="virtualContent"></div>
+            </div>
+          </div>
+          <div id="emptyStateContainer" class="hidden"></div>
         </section>
       </div>
 
-      <!-- VIEW 3: RESUMEN 2026 -->
-      <div class="view-pane hidden" id="view-anual">
-        <section class="panel">
-          <div class="panel-head">
+      <!-- VIEW 3: RESUMEN ANUAL 2026 -->
+      <div class="view hidden" id="view-anual">
+        <section class="card">
+          <div class="card-head">
             <div>
-              <h2>Resumen anual 2026</h2>
-              <p class="panel-meta">Consolidado enero a diciembre · Notion ACCOUNT</p>
+              <h2>Consolidado anual 2026</h2>
+              <p class="muted">Enero a diciembre · Desliza horizontalmente en móvil</p>
             </div>
           </div>
-          <div class="table-wrap">
+          <div class="table-scroll">
             <table>
               <thead>
                 <tr>
@@ -225,18 +233,18 @@
     </main>
 
     <!-- Mobile Bottom Navigation -->
-    <nav class="mobile-nav" id="mobileNav" aria-label="Navegación móvil">
-      <button type="button" class="m-nav-btn active" data-view="dashboard">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <button type="button" class="m-tab active" data-view="resumen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="9" rx="1"></rect>
           <rect x="14" y="3" width="7" height="5" rx="1"></rect>
           <rect x="14" y="12" width="7" height="9" rx="1"></rect>
           <rect x="3" y="16" width="7" height="5" rx="1"></rect>
         </svg>
-        <span>Dashboard</span>
+        <span>Resumen</span>
       </button>
-      <button type="button" class="m-nav-btn" data-view="compras">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="m-tab" data-view="movimientos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <line x1="8" y1="6" x2="21" y2="6"></line>
           <line x1="8" y1="12" x2="21" y2="12"></line>
           <line x1="8" y1="18" x2="21" y2="18"></line>
@@ -244,10 +252,10 @@
           <line x1="3" y1="12" x2="3.01" y2="12"></line>
           <line x1="3" y1="18" x2="3.01" y2="18"></line>
         </svg>
-        <span>Compras</span>
+        <span>Movimientos</span>
       </button>
-      <button type="button" class="m-nav-btn" data-view="anual">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="m-tab" data-view="anual">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
           <line x1="16" y1="2" x2="16" y2="6"></line>
           <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -256,6 +264,64 @@
         <span>2026</span>
       </button>
     </nav>
+  </div>
+
+  <!-- 3-Tap Quick Entry Modal (Monto -> Categoría -> Guardar) -->
+  <div class="modal-backdrop hidden" id="quickAddModal" role="dialog" aria-modal="true" aria-labelledby="quickAddTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="quickAddTitle">Nuevo movimiento</h2>
+        <button type="button" class="icon-btn" id="btnCloseModal" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="quickAddForm" novalidate>
+        <!-- Step 1: Monto -->
+        <div class="amount-field">
+          <span class="currency-prefix">$</span>
+          <input type="text" inputmode="numeric" id="inputAmount" placeholder="0" autocomplete="off" required />
+        </div>
+
+        <!-- Step 2: Categoría (1 tap) -->
+        <div class="field-group">
+          <span class="field-label">Categoría</span>
+          <div class="cat-picker" id="catPicker">
+            <button type="button" class="cat-chip active" data-cat="FOOD">Comida</button>
+            <button type="button" class="cat-chip" data-cat="COMPRAS">Compras</button>
+            <button type="button" class="cat-chip" data-cat="CASA">Casa</button>
+            <button type="button" class="cat-chip" data-cat="FIJOS MIOS">Fijos</button>
+            <button type="button" class="cat-chip" data-cat="GASOLINA">Gasolina</button>
+          </div>
+        </div>
+
+        <!-- Optional inline details (do not add extra required steps) -->
+        <div class="optional-row">
+          <input type="text" id="inputDesc" placeholder="Nota opcional (ej. Café, D1)" maxlength="80" />
+          <select id="inputMethod" aria-label="Método de pago">
+            <option value="Bancolombia">Bancolombia</option>
+            <option value="Crédito">Crédito</option>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Nequi">Nequi</option>
+            <option value="Nu">Nu</option>
+          </select>
+        </div>
+
+        <div class="form-error" id="formError"></div>
+
+        <!-- Step 3: Guardar -->
+        <button type="submit" class="btn-primary btn-full">Guardar movimiento</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subtle Undo Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="toast-undo hidden" id="toastUndo">Deshacer</button>
   </div>
 
   <script src="datos_sergio.js"></script>
