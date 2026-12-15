@@ -31,6 +31,8 @@
   const LS_KEY_LOCAL_INCOMES = "sm_fintech_v2_local_incomes";
   const LS_KEY_THEME = "sm_fintech_v2_theme";
   const LS_KEY_PRIVACY = "sm_fintech_v2_privacy";
+  const LS_KEY_BLOCK_ORDER = "sm_fintech_v2_block_order";
+  const DEFAULT_BLOCK_ORDER = ["reciente", "flujo", "categorias", "metodos"];
 
   function loadLocalList(key, field) {
     try {
@@ -341,8 +343,64 @@
     formError: document.getElementById("formError"),
     toast: document.getElementById("toast"),
     toastText: document.getElementById("toastText"),
-    toastUndo: document.getElementById("toastUndo")
+    toastUndo: document.getElementById("toastUndo"),
+    dashboardBlocks: document.getElementById("dashboardBlocks"),
+    btnToggleReorder: document.getElementById("btnToggleReorder"),
+    btnResetOrder: document.getElementById("btnResetOrder")
   };
+
+  // ---------------- REORDERABLE DASHBOARD BLOCKS ----------------
+  let blockOrder = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LS_KEY_BLOCK_ORDER) || "null");
+      if (Array.isArray(saved) && saved.length === DEFAULT_BLOCK_ORDER.length) return saved;
+    } catch {}
+    return [...DEFAULT_BLOCK_ORDER];
+  })();
+  let reorderMode = false;
+
+  function applyBlockOrder() {
+    if (!els.dashboardBlocks) return;
+    blockOrder.forEach((key) => {
+      const node = els.dashboardBlocks.querySelector(`[data-block="${key}"]`);
+      if (node) els.dashboardBlocks.appendChild(node);
+    });
+  }
+
+  if (els.btnToggleReorder && els.dashboardBlocks) {
+    els.btnToggleReorder.addEventListener("click", () => {
+      reorderMode = !reorderMode;
+      els.dashboardBlocks.classList.toggle("reordering", reorderMode);
+      els.dashboardBlocks.querySelectorAll(".reorder-ctrls").forEach((el) =>
+        el.classList.toggle("hidden", !reorderMode)
+      );
+      els.btnResetOrder.classList.toggle("hidden", !reorderMode);
+      els.btnToggleReorder.textContent = reorderMode ? "Listo" : "Reorganizar";
+    });
+
+    els.btnResetOrder.addEventListener("click", () => {
+      blockOrder = [...DEFAULT_BLOCK_ORDER];
+      localStorage.setItem(LS_KEY_BLOCK_ORDER, JSON.stringify(blockOrder));
+      applyBlockOrder();
+      showToast("Orden predeterminado restaurado");
+    });
+
+    els.dashboardBlocks.addEventListener("click", (e) => {
+      const btn = e.target.closest(".move-btn");
+      if (!btn) return;
+      const card = btn.closest(".dash-block");
+      if (!card) return;
+      const key = card.dataset.block;
+      const idx = blockOrder.indexOf(key);
+      if (idx === -1) return;
+      const dir = btn.dataset.move === "up" ? -1 : 1;
+      const next = idx + dir;
+      if (next < 0 || next >= blockOrder.length) return;
+      [blockOrder[idx], blockOrder[next]] = [blockOrder[next], blockOrder[idx]];
+      localStorage.setItem(LS_KEY_BLOCK_ORDER, JSON.stringify(blockOrder));
+      applyBlockOrder();
+    });
+  }
 
   // ---------------- THEME & PRIVACY ----------------
   function applyTheme() {
@@ -1006,5 +1064,6 @@
 
   applyTheme();
   applyPrivacyUI();
+  applyBlockOrder();
   renderAll();
 })();
