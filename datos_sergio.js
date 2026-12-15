@@ -703,6 +703,15 @@ window.DATOS_SERGIO_PERSONAL = {
     "ingresos":  [
                      {
                          "cliente":  "Restaurante Amante",
+                         "empresa":  "Amante",
+                         "trabajo":  "Préstamo / Retiro Sergio (Helado)",
+                         "cotizacion":  3800,
+                         "fecha":  "2026-12-15",
+                         "metodo":  "Efectivo",
+                         "estado":  "Pagado"
+                     },
+                     {
+                         "cliente":  "Restaurante Amante",
                          "empresa":  "Amante Restaurante",
                          "trabajo":  "Retiro / Pago dueño Sergio",
                          "cotizacion":  137000,
