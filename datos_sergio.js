@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-15 18:38",
+    "ultima_actualizacion":  "2026-12-16 09:51",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -177,12 +177,12 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "compras":  79050,
                                    "casa":  136530,
                                    "gasolina":  45000,
-                                   "fijos":  124900,
+                                   "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  615260,
-                                   "total":  615260
+                                   "total_personal":  660250,
+                                   "total":  660250
                                }
                            ],
     "movimientos":  [
@@ -385,21 +385,30 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "436ec123-1420-8162-af04-c6b20d29c7a8",
-                            "mes":  "Diciembre",
-                            "categoria":  "FIJOS MIOS",
-                            "fecha":  "2026-12-01",
-                            "descripcion":  "Smartfit Gym",
-                            "valor":  109900,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "427ec123-1420-8075-aeda-db0f9d54e4cc",
+                            "id":  "438ec123-1420-8137-aab4-c24246a790da",
                             "mes":  "Diciembre",
                             "categoria":  "FIJOS MIOS",
                             "fecha":  "2026-12-08",
                             "descripcion":  "iCloud Apple",
                             "valor":  15000,
+                            "metodo":  "Bancolombia"
+                        },
+                        {
+                            "id":  "436ec123-1420-8162-af04-c6b20d29c7a8",
+                            "mes":  "Diciembre",
+                            "categoria":  "FIJOS MIOS",
+                            "fecha":  "2026-12-16",
+                            "descripcion":  "Plan de datos Movistar",
+                            "valor":  44990,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "427ec123-1420-8075-aeda-db0f9d54e4cc",
+                            "mes":  "Diciembre",
+                            "categoria":  "FIJOS MIOS",
+                            "fecha":  "2026-12-01",
+                            "descripcion":  "Smartfit Gym",
+                            "valor":  109900,
                             "metodo":  "Bancolombia"
                         },
                         {
