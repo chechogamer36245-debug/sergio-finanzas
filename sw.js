@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sergio-finanzas-v20261219215411';
+const CACHE_NAME = 'sergio-finanzas-v20261220104313';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './datos_sergio.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
