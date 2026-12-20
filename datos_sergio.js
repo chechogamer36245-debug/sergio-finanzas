@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-19 21:07",
+    "ultima_actualizacion":  "2026-12-19 21:53",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -175,14 +175,14 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes":  "Diciembre",
                                    "comida":  267780,
                                    "compras":  862050,
-                                   "casa":  136530,
+                                   "casa":  317880,
                                    "gasolina":  45000,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  1481250,
-                                   "total":  1481250
+                                   "total_personal":  1662600,
+                                   "total":  1662600
                                }
                            ],
     "movimientos":  [
@@ -403,12 +403,21 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "436ec123-1420-8158-b687-fc9f24092003",
+                            "id":  "43cec123-1420-8130-b353-d8b2632f6191",
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-14",
-                            "descripcion":  "Claro",
-                            "valor":  84000,
+                            "descripcion":  "Pago Agua",
+                            "valor":  52530,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "436ec123-1420-8158-b687-fc9f24092003",
+                            "mes":  "Diciembre",
+                            "categoria":  "CASA",
+                            "fecha":  "2026-12-19",
+                            "descripcion":  "Pago recibo de la luz",
+                            "valor":  181350,
                             "metodo":  "Efectivo"
                         },
                         {
@@ -416,8 +425,8 @@ window.DATOS_SERGIO_PERSONAL = {
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-14",
-                            "descripcion":  "Pago Agua",
-                            "valor":  52530,
+                            "descripcion":  "Claro",
+                            "valor":  84000,
                             "metodo":  "Efectivo"
                         },
                         {
