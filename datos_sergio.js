@@ -747,6 +747,15 @@ window.DATOS_SERGIO_PERSONAL = {
                     ],
     "ingresos":  [
                      {
+                         "cliente":  "Ingreso Efectivo",
+                         "empresa":  "Personal",
+                         "trabajo":  "Ingreso reportado por nota de voz",
+                         "cotizacion":  1110000,
+                         "fecha":  "2026-12-18",
+                         "metodo":  "Efectivo",
+                         "estado":  "Pagado"
+                     },
+                     {
                          "cliente":  "Restaurante Amante",
                          "empresa":  "Amante",
                          "trabajo":  "Préstamo / Retiro Sergio (Helado)",
