@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-19 21:06",
+    "ultima_actualizacion":  "2026-12-19 21:07",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,20 +174,20 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  267780,
-                                   "compras":  639050,
+                                   "compras":  857050,
                                    "casa":  136530,
                                    "gasolina":  45000,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  1258250,
-                                   "total":  1258250
+                                   "total_personal":  1476250,
+                                   "total":  1476250
                                }
                            ],
     "movimientos":  [
                         {
-                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
+                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-04",
@@ -196,25 +196,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-18",
-                            "descripcion":  "SOAT para la moto",
-                            "valor":  560000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-02",
-                            "descripcion":  "Partido fútbol",
-                            "valor":  7000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
+                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-13",
@@ -223,7 +205,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
+                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-19",
+                            "descripcion":  "Tecnomecánica de la moto",
+                            "valor":  218000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-18",
+                            "descripcion":  "SOAT para la moto",
+                            "valor":  560000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-01",
@@ -232,13 +232,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-14",
                             "descripcion":  "Parqueadero",
                             "valor":  2500,
                             "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-02",
+                            "descripcion":  "Partido fútbol",
+                            "valor":  7000,
+                            "metodo":  "Bancolombia"
                         },
                         {
                             "id":  "439ec123-1420-81bb-9724-e86e03558c9a",
