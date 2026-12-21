@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-20 22:08",
+    "ultima_actualizacion":  "2026-12-21 14:53",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -175,14 +175,14 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes":  "Diciembre",
                                    "comida":  326970,
                                    "compras":  863050,
-                                   "casa":  317880,
+                                   "casa":  336880,
                                    "gasolina":  121200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  1798990,
-                                   "total":  1798990
+                                   "total_personal":  1817990,
+                                   "total":  1817990
                                }
                            ],
     "movimientos":  [
@@ -457,7 +457,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
+                            "id":  "43dec123-1420-81d9-9181-c97ea1577428",
+                            "mes":  "Diciembre",
+                            "categoria":  "CASA",
+                            "fecha":  "2026-12-14",
+                            "descripcion":  "Claro",
+                            "valor":  84000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
                             "id":  "43cec123-1420-8130-b353-d8b2632f6191",
+                            "mes":  "Diciembre",
+                            "categoria":  "CASA",
+                            "fecha":  "2026-12-21",
+                            "descripcion":  "Leche y huevos en Ara (casa)",
+                            "valor":  19000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "436ec123-1420-8158-b687-fc9f24092003",
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-14",
@@ -466,21 +484,12 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "436ec123-1420-8158-b687-fc9f24092003",
+                            "id":  "427ec123-1420-8021-b035-cffcd7d69112",
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-19",
                             "descripcion":  "Pago recibo de la luz",
                             "valor":  181350,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "427ec123-1420-8021-b035-cffcd7d69112",
-                            "mes":  "Diciembre",
-                            "categoria":  "CASA",
-                            "fecha":  "2026-12-14",
-                            "descripcion":  "Claro",
-                            "valor":  84000,
                             "metodo":  "Efectivo"
                         },
                         {
