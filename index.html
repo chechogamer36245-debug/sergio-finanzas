@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261214d" />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
 </head>
 <body>
   <div class="shell">
@@ -109,6 +109,19 @@
           <div class="sub-kpi-grid" id="subKpis"></div>
         </section>
 
+        <!-- Dinero Actual: Efectivo & Transferencia -->
+        <section class="card wallet-card" id="walletSection" aria-label="Dinero actual">
+          <div class="card-head wallet-head">
+            <div>
+              <h2>Dinero actual</h2>
+              <p class="muted" id="walletSub">Disponible en efectivo y transferencia</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="btnAdjustWallet">Ajustar saldo</button>
+          </div>
+          <div class="wallet-grid" id="walletGrid"></div>
+          <div class="wallet-footer" id="walletFooter"></div>
+        </section>
+
         <div class="dashboard-stack" id="dashboardBlocks">
           <article class="card dash-block" data-block="reciente">
             <div class="card-head">
@@ -176,6 +189,7 @@
             <select id="filterMet" aria-label="Filtrar método">
               <option value="ALL">Método: todos</option>
               <option value="Bancolombia">Bancolombia</option>
+              <option value="Transferencia">Transferencia</option>
               <option value="Efectivo">Efectivo</option>
               <option value="Crédito">Crédito</option>
               <option value="Nequi">Nequi</option>
@@ -359,6 +373,7 @@
           <input type="text" id="inputDesc" placeholder="Nota opcional (ej. Café, D1)" maxlength="80" />
           <select id="inputMethod" aria-label="Método de pago">
             <option value="Bancolombia">Bancolombia</option>
+            <option value="Transferencia">Transferencia</option>
             <option value="Crédito">Crédito</option>
             <option value="Efectivo">Efectivo</option>
             <option value="Nequi">Nequi</option>
@@ -374,13 +389,49 @@
     </div>
   </div>
 
+  <!-- Adjust Wallet Modal (Efectivo & Transferencia) -->
+  <div class="modal-backdrop hidden" id="walletModal" role="dialog" aria-modal="true" aria-labelledby="walletModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="walletModalTitle">Ajustar dinero actual</h2>
+        <button type="button" class="icon-btn" id="btnCloseWalletModal" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="walletForm" novalidate>
+        <p class="muted wallet-modal-hint">Ingresa cuánto dinero real tienes hoy. Los nuevos gastos e ingresos se sumarán o restarán automáticamente desde este punto.</p>
+        <div class="field-group">
+          <label class="field-label" for="inputWalletCash">Efectivo actual</label>
+          <div class="amount-field amount-field-sm">
+            <span class="currency-prefix">$</span>
+            <input type="text" inputmode="numeric" id="inputWalletCash" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inputWalletTransfer">Transferencia / Bancos actual</label>
+          <div class="amount-field amount-field-sm">
+            <span class="currency-prefix">$</span>
+            <input type="text" inputmode="numeric" id="inputWalletTransfer" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+        <div class="wallet-modal-actions">
+          <button type="submit" class="btn-primary btn-full">Guardar saldos</button>
+          <button type="button" class="text-btn wallet-reset-btn" id="btnResetWallet">Restablecer cálculo automático</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Subtle Undo Toast -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite">
     <span id="toastText"></span>
     <button type="button" class="toast-undo hidden" id="toastUndo">Deshacer</button>
   </div>
 
-  <script src="datos_sergio.js?v=20261214230509"></script>
-  <script src="app.js?v=20261214230509"></script>
+  <script src="datos_sergio.js?v=20261222a"></script>
+  <script src="app.js?v=20261222a"></script>
 </body>
 </html>

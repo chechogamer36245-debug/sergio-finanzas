@@ -32,7 +32,24 @@
   const LS_KEY_THEME = "sm_fintech_v2_theme";
   const LS_KEY_PRIVACY = "sm_fintech_v2_privacy";
   const LS_KEY_BLOCK_ORDER = "sm_fintech_v3_block_order";
+  const LS_KEY_WALLET_OFFSETS = "sm_fintech_v2_wallet_offsets";
   const DEFAULT_BLOCK_ORDER = ["reciente", "categorias", "flujo", "metodos"];
+
+  function loadWalletOffsets() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(LS_KEY_WALLET_OFFSETS) || "null");
+      if (parsed && Number.isFinite(Number(parsed.cash)) && Number.isFinite(Number(parsed.transfer))) {
+        return { cash: Math.round(Number(parsed.cash)), transfer: Math.round(Number(parsed.transfer)) };
+      }
+    } catch {}
+    return { cash: 0, transfer: 0 };
+  }
+
+  function saveWalletOffsets(offsets) {
+    try {
+      localStorage.setItem(LS_KEY_WALLET_OFFSETS, JSON.stringify(offsets));
+    } catch {}
+  }
 
   function loadLocalList(key, field) {
     try {
@@ -79,6 +96,7 @@
     sortAsc: false,
     localMovs: loadLocalList(LS_KEY_LOCAL_MOVS, "valor"),
     localIncomes: loadLocalList(LS_KEY_LOCAL_INCOMES, "cotizacion"),
+    walletOffsets: loadWalletOffsets(),
     dataVersion: 1,
     quickType: "gasto",
     selectedQuickCat: "FOOD",
@@ -217,7 +235,51 @@
       });
       const incomeTotal = incomePaid + incomePending;
 
-      return { annual, totals, avgMonthly, closedCount: closedMonths.length, total2026, periodMovs, methods, methodTotal, allIncomes, incomeTotal, incomePaid, incomePending };
+      // Liquid wallet breakdown (Efectivo vs Transferencia / Bancos) for current month (Diciembre)
+      const dicMovs = allMovs.filter((m) => m.mes === (BASE_DATA.mes_actual || "Diciembre"));
+      let cashIn = 0;
+      let cashOut = 0;
+      let transferIn = 0;
+      let transferOut = 0;
+      let creditOut = 0;
+
+      const isCash = (met) => (met || "").trim().toLowerCase() === "efectivo";
+      const isCredit = (met) => {
+        const s = (met || "").trim().toLowerCase();
+        return s === "crédito" || s === "credito" || s.includes("crédito") || s.includes("credito");
+      };
+
+      allIncomes.forEach((inc) => {
+        if ((inc.estado || "").toLowerCase() === "pendiente") return;
+        const val = Number(inc.cotizacion || 0);
+        if (isCash(inc.metodo)) cashIn += val;
+        else transferIn += val;
+      });
+
+      dicMovs.forEach((m) => {
+        const val = Number(m.valor || 0);
+        if (isCash(m.metodo)) cashOut += val;
+        else if (isCredit(m.metodo)) creditOut += val;
+        else transferOut += val;
+      });
+
+      const autoCash = cashIn - cashOut;
+      const autoTransfer = transferIn - transferOut;
+      const wallet = {
+        cashIn,
+        cashOut,
+        transferIn,
+        transferOut,
+        creditOut,
+        autoCash,
+        autoTransfer,
+        cash: autoCash + (state.walletOffsets.cash || 0),
+        transfer: autoTransfer + (state.walletOffsets.transfer || 0),
+        hasManualOffset: (state.walletOffsets.cash || 0) !== 0 || (state.walletOffsets.transfer || 0) !== 0
+      };
+      wallet.total = wallet.cash + wallet.transfer;
+
+      return { annual, totals, avgMonthly, closedCount: closedMonths.length, total2026, periodMovs, methods, methodTotal, allIncomes, incomeTotal, incomePaid, incomePending, wallet };
     });
   }
 
@@ -346,7 +408,17 @@
     toastUndo: document.getElementById("toastUndo"),
     dashboardBlocks: document.getElementById("dashboardBlocks"),
     btnToggleReorder: document.getElementById("btnToggleReorder"),
-    btnResetOrder: document.getElementById("btnResetOrder")
+    btnResetOrder: document.getElementById("btnResetOrder"),
+    walletSub: document.getElementById("walletSub"),
+    walletGrid: document.getElementById("walletGrid"),
+    walletFooter: document.getElementById("walletFooter"),
+    btnAdjustWallet: document.getElementById("btnAdjustWallet"),
+    walletModal: document.getElementById("walletModal"),
+    btnCloseWalletModal: document.getElementById("btnCloseWalletModal"),
+    walletForm: document.getElementById("walletForm"),
+    inputWalletCash: document.getElementById("inputWalletCash"),
+    inputWalletTransfer: document.getElementById("inputWalletTransfer"),
+    btnResetWallet: document.getElementById("btnResetWallet")
   };
 
   // ---------------- REORDERABLE DASHBOARD BLOCKS ----------------
@@ -435,8 +507,77 @@
 
   // ---------------- RENDERERS ----------------
   function renderSummary() {
-    const { annual, totals, avgMonthly, closedCount, total2026, periodMovs, methods, methodTotal, incomeTotal } = getAnalytics();
+    const { annual, totals, avgMonthly, closedCount, total2026, periodMovs, methods, methodTotal, incomeTotal, wallet } = getAnalytics();
     els.syncMeta.textContent = `Actualizado ${BASE_DATA.ultima_actualizacion || ""}`;
+
+    // Render Dinero Actual (Efectivo & Transferencia)
+    if (els.walletGrid && els.walletFooter) {
+      const fmtSigned = (v) => {
+        if (state.privacy) return "••••";
+        const n = Math.round(Number(v || 0));
+        return (n < 0 ? "-" : "") + "$" + Math.abs(n).toLocaleString("es-CO");
+      };
+      const posCash = Math.max(0, wallet.cash);
+      const posTransfer = Math.max(0, wallet.transfer);
+      const posSum = posCash + posTransfer;
+      const cashPct = posSum > 0 ? Math.round((posCash / posSum) * 100) : 0;
+      const transferPct = posSum > 0 ? 100 - cashPct : 0;
+
+      if (els.walletSub) {
+        els.walletSub.textContent = wallet.hasManualOffset
+          ? "Con ajuste manual · Se actualiza con tus movimientos"
+          : "Cálculo automático · Ingresos pagados menos egresos";
+      }
+
+      els.walletGrid.innerHTML = `
+        <div class="wallet-box">
+          <div class="wallet-box-head">
+            <span class="wallet-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"></rect>
+                <circle cx="12" cy="12" r="2.5"></circle>
+                <path d="M6 12h.01M18 12h.01"></path>
+              </svg>
+              Efectivo
+            </span>
+            <span class="wallet-pct tabular">${state.privacy ? "••%" : cashPct + "%"}</span>
+          </div>
+          <div class="wallet-amount tabular ${!state.privacy && wallet.cash < 0 ? "val-neg" : ""}">${fmtSigned(wallet.cash)}</div>
+          <div class="wallet-bar"><div class="wallet-bar-fill" style="width:${cashPct}%;background:#10B981"></div></div>
+          <div class="wallet-meta tabular">
+            <span>Entradas ${fmtCOP(wallet.cashIn)}</span>
+            <span>Salidas ${fmtCOP(wallet.cashOut)}</span>
+          </div>
+        </div>
+
+        <div class="wallet-box">
+          <div class="wallet-box-head">
+            <span class="wallet-title">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <line x1="2" y1="10" x2="22" y2="10"></line>
+              </svg>
+              Transferencia · Bancos
+            </span>
+            <span class="wallet-pct tabular">${state.privacy ? "••%" : transferPct + "%"}</span>
+          </div>
+          <div class="wallet-amount tabular ${!state.privacy && wallet.transfer < 0 ? "val-neg" : ""}">${fmtSigned(wallet.transfer)}</div>
+          <div class="wallet-bar"><div class="wallet-bar-fill" style="width:${transferPct}%;background:#3B82F6"></div></div>
+          <div class="wallet-meta tabular">
+            <span>Entradas ${fmtCOP(wallet.transferIn)}</span>
+            <span>Salidas ${fmtCOP(wallet.transferOut)}</span>
+          </div>
+        </div>
+      `;
+
+      els.walletFooter.innerHTML = `
+        <div>
+          <span class="wallet-total-label">Total líquido actual:</span>
+          <span class="wallet-total-val tabular ${!state.privacy && wallet.total > 0 ? "val-pos" : !state.privacy && wallet.total < 0 ? "val-neg" : ""}">${fmtSigned(wallet.total)}</span>
+        </div>
+        <div class="wallet-credit-note tabular">Tarjeta de crédito (Dic): ${fmtCOP(wallet.creditOut)}</div>
+      `;
+    }
 
     const nov = annual.find((m) => m.mes === "Noviembre");
     const oct = annual.find((m) => m.mes === "Octubre");
@@ -1081,6 +1222,88 @@
     a.download = `finanzas_sergio_${state.period.toLowerCase()}.csv`;
     a.click();
   });
+
+  // ---------------- WALLET ADJUSTMENT MODAL ----------------
+  function formatLiveNumeric(inputEl) {
+    const raw = inputEl.value.trim();
+    const neg = raw.startsWith("-");
+    const digits = raw.replace(/[^\d]/g, "").slice(0, 9);
+    inputEl.value = digits ? (neg ? "-" : "") + Number(digits).toLocaleString("es-CO") : (neg ? "-" : "");
+  }
+
+  function parseSignedAmount(raw) {
+    const s = String(raw ?? "").trim();
+    if (!s) return 0;
+    const neg = s.startsWith("-");
+    const digits = s.replace(/[^\d]/g, "");
+    if (!digits) return 0;
+    const n = Number(digits);
+    return Number.isFinite(n) ? (neg ? -Math.round(n) : Math.round(n)) : 0;
+  }
+
+  function openWalletModal() {
+    if (!els.walletModal) return;
+    const { wallet } = getAnalytics();
+    els.inputWalletCash.value = (wallet.cash < 0 ? "-" : "") + Math.abs(Math.round(wallet.cash)).toLocaleString("es-CO");
+    els.inputWalletTransfer.value = (wallet.transfer < 0 ? "-" : "") + Math.abs(Math.round(wallet.transfer)).toLocaleString("es-CO");
+    els.walletModal.classList.remove("hidden");
+    setTimeout(() => els.inputWalletCash.focus(), 40);
+  }
+
+  function closeWalletModal() {
+    if (els.walletModal) els.walletModal.classList.add("hidden");
+  }
+
+  if (els.btnAdjustWallet && els.walletModal) {
+    els.btnAdjustWallet.addEventListener("click", openWalletModal);
+    els.btnCloseWalletModal.addEventListener("click", closeWalletModal);
+    els.walletModal.addEventListener("click", (e) => {
+      if (e.target === els.walletModal) closeWalletModal();
+    });
+    els.inputWalletCash.addEventListener("input", () => formatLiveNumeric(els.inputWalletCash));
+    els.inputWalletTransfer.addEventListener("input", () => formatLiveNumeric(els.inputWalletTransfer));
+
+    els.walletForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const { wallet } = getAnalytics();
+      const prevOffsets = { ...state.walletOffsets };
+      const desiredCash = parseSignedAmount(els.inputWalletCash.value);
+      const desiredTransfer = parseSignedAmount(els.inputWalletTransfer.value);
+
+      state.walletOffsets = {
+        cash: desiredCash - wallet.autoCash,
+        transfer: desiredTransfer - wallet.autoTransfer
+      };
+      saveWalletOffsets(state.walletOffsets);
+      invalidateMemo();
+      closeWalletModal();
+      renderAll();
+
+      showToast("Saldos actuales guardados", () => {
+        state.walletOffsets = prevOffsets;
+        saveWalletOffsets(state.walletOffsets);
+        invalidateMemo();
+        renderAll();
+        showToast("Ajuste de saldos deshecho");
+      });
+    });
+
+    els.btnResetWallet.addEventListener("click", () => {
+      const prevOffsets = { ...state.walletOffsets };
+      state.walletOffsets = { cash: 0, transfer: 0 };
+      saveWalletOffsets(state.walletOffsets);
+      invalidateMemo();
+      closeWalletModal();
+      renderAll();
+
+      showToast("Cálculo automático restablecido", () => {
+        state.walletOffsets = prevOffsets;
+        saveWalletOffsets(state.walletOffsets);
+        invalidateMemo();
+        renderAll();
+      });
+    });
+  }
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
