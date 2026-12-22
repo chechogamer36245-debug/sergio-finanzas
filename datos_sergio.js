@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-21 23:27",
+    "ultima_actualizacion":  "2026-12-22 17:13",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -176,13 +176,13 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "comida":  350770,
                                    "compras":  1080220,
                                    "casa":  336880,
-                                   "gasolina":  121200,
+                                   "gasolina":  131200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2058960,
-                                   "total":  2058960
+                                   "total_personal":  2068960,
+                                   "total":  2068960
                                }
                            ],
     "movimientos":  [
@@ -556,16 +556,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43cec123-1420-8166-84af-cc1e06bd9850",
-                            "mes":  "Diciembre",
-                            "categoria":  "GASOLINA",
-                            "fecha":  "2026-12-11",
-                            "descripcion":  "Gasolina corriente",
-                            "valor":  5000,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "435ec123-1420-81f2-aaec-dc533a6bb7e2",
+                            "id":  "43eec123-1420-815d-8355-f1ccd7d62e92",
                             "mes":  "Diciembre",
                             "categoria":  "GASOLINA",
                             "fecha":  "2026-12-08",
@@ -574,21 +565,39 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
+                            "id":  "43cec123-1420-8166-84af-cc1e06bd9850",
+                            "mes":  "Diciembre",
+                            "categoria":  "GASOLINA",
+                            "fecha":  "2026-12-22",
+                            "descripcion":  "Gasolina",
+                            "valor":  10000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "435ec123-1420-81f2-aaec-dc533a6bb7e2",
+                            "mes":  "Diciembre",
+                            "categoria":  "GASOLINA",
+                            "fecha":  "2026-12-13",
+                            "descripcion":  "Gasolina",
+                            "valor":  10000,
+                            "metodo":  "Crédito"
+                        },
+                        {
                             "id":  "433ec123-1420-8128-94db-f136f2ee5fdf",
                             "mes":  "Diciembre",
                             "categoria":  "GASOLINA",
-                            "fecha":  "2026-12-20",
-                            "descripcion":  "Gasolina",
-                            "valor":  76200,
+                            "fecha":  "2026-12-11",
+                            "descripcion":  "Gasolina corriente",
+                            "valor":  5000,
                             "metodo":  "Crédito"
                         },
                         {
                             "id":  "427ec123-1420-80fd-910f-ce4971750770",
                             "mes":  "Diciembre",
                             "categoria":  "GASOLINA",
-                            "fecha":  "2026-12-13",
+                            "fecha":  "2026-12-20",
                             "descripcion":  "Gasolina",
-                            "valor":  10000,
+                            "valor":  76200,
                             "metodo":  "Crédito"
                         },
                         {
