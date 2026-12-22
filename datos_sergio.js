@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-21 22:33",
+    "ultima_actualizacion":  "2026-12-21 22:34",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,20 +174,20 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  345770,
-                                   "compras":  863050,
+                                   "compras":  1080220,
                                    "casa":  336880,
                                    "gasolina":  121200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  1836790,
-                                   "total":  1836790
+                                   "total_personal":  2053960,
+                                   "total":  2053960
                                }
                            ],
     "movimientos":  [
                         {
-                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
+                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-04",
@@ -196,7 +196,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
+                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-13",
@@ -205,7 +205,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
+                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-01",
@@ -214,7 +214,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
+                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-14",
@@ -223,25 +223,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-19",
-                            "descripcion":  "Guarda casco",
-                            "valor":  1000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-19",
-                            "descripcion":  "Mototaxi",
-                            "valor":  5000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
+                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-02",
@@ -250,7 +232,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
+                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-21",
+                            "descripcion":  "Éxito: Vestido, 2 camisetas, shampoo y bebida achocolatada",
+                            "valor":  217170,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-19",
+                            "descripcion":  "Guarda casco",
+                            "valor":  1000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-18",
@@ -259,12 +259,21 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
                             "descripcion":  "Tecnomecánica de la moto",
                             "valor":  218000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-19",
+                            "descripcion":  "Mototaxi",
+                            "valor":  5000,
                             "metodo":  "Efectivo"
                         },
                         {
@@ -845,6 +854,15 @@ window.DATOS_SERGIO_PERSONAL = {
                         }
                     ],
     "ingresos":  [
+                     {
+                         "cliente":  "Restaurante Amante",
+                         "empresa":  "Amante Restaurante",
+                         "trabajo":  "Retiro / Pago dueño Sergio",
+                         "cotizacion":  1000000,
+                         "fecha":  "2026-12-21",
+                         "metodo":  "Efectivo",
+                         "estado":  "Pagado"
+                     },
                      {
                          "cliente":  "Ingreso Efectivo",
                          "empresa":  "Personal",
