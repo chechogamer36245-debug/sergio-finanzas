@@ -34,8 +34,17 @@
   const LS_KEY_BLOCK_ORDER = "sm_fintech_v3_block_order";
   const LS_KEY_WALLET_OFFSETS = "sm_fintech_v2_wallet_offsets";
   const LS_KEY_PENDING_ITEMS = "sm_fintech_v2_pending_items";
+  const LS_KEY_PENDING_DISMISSED = "sm_fintech_v2_pending_dismissed";
   const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 19787 }; // Calibrado: Efectivo $315.000 (2026-12-23) y Banco $445.387 (2026-12-22)
   const DEFAULT_PENDING_ITEMS = [
+    {
+      id: "pend_impuesto_zontes_350",
+      titulo: "Impuesto moto Zontes 350 (Enero)",
+      costo: 0,
+      tipo: "Pagar",
+      fecha: "2027-01-01",
+      completado: false
+    },
     {
       id: "pend_lentes_contacto",
       titulo: "Lentes de contacto",
@@ -47,14 +56,34 @@
   ];
   const DEFAULT_BLOCK_ORDER = ["reciente", "categorias", "flujo", "metodos"];
 
+  function loadDismissedPendingIds() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(LS_KEY_PENDING_DISMISSED) || "[]");
+      return new Set(Array.isArray(parsed) ? parsed : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function addDismissedPendingId(id) {
+    try {
+      const set = loadDismissedPendingIds();
+      set.add(id);
+      localStorage.setItem(LS_KEY_PENDING_DISMISSED, JSON.stringify([...set]));
+    } catch {}
+  }
+
   function loadPendingItems() {
     try {
       const raw = localStorage.getItem(LS_KEY_PENDING_ITEMS);
       if (raw !== null) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          // Ensure any newly synced default items are present if not previously removed
-          return parsed.filter((p) => p && typeof p.id === "string" && typeof p.titulo === "string");
+          const valid = parsed.filter((p) => p && typeof p.id === "string" && typeof p.titulo === "string");
+          const existingIds = new Set(valid.map((p) => p.id));
+          const dismissed = loadDismissedPendingIds();
+          const newDefaults = DEFAULT_PENDING_ITEMS.filter((d) => !existingIds.has(d.id) && !dismissed.has(d.id)).map((d) => ({ ...d }));
+          return [...newDefaults, ...valid];
         }
       }
     } catch {}
@@ -654,7 +683,7 @@
               <div class="pending-info">
                 <div class="pending-title">${escapeHtml(item.titulo)}</div>
                 <div class="pending-meta">
-                  <span class="pending-tag ${item.tipo === "Mejorar" ? "mejorar" : ""}">${escapeHtml(item.tipo || "Comprar")}</span>
+                  <span class="pending-tag ${item.tipo === "Mejorar" ? "mejorar" : item.tipo === "Pagar" ? "pagar" : ""}">${escapeHtml(item.tipo || "Comprar")}</span>
                   <span>${formatShortDate(item.fecha, "Dic")}</span>
                 </div>
               </div>
@@ -1511,6 +1540,7 @@
       if (!target) return;
       const prev = state.pendingItems.map((p) => ({ ...p }));
       state.pendingItems = state.pendingItems.filter((p) => p.id !== id);
+      addDismissedPendingId(id);
       savePendingItems(state.pendingItems);
       renderSummary();
       showToast(`Eliminado: ${target.titulo}`, () => {

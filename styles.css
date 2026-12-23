@@ -1147,6 +1147,13 @@ tfoot td {
   color: #3B82F6;
   border-color: rgba(59, 130, 246, 0.35);
 }
+.pending-tag.pagar {
+  color: var(--warn);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+.type-toggle-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
 
 .pending-cost {
   font-size: 15px;
