@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261222a" />
+  <link rel="stylesheet" href="styles.css?v=20261223b" />
 </head>
 <body>
   <div class="shell">
@@ -120,6 +120,19 @@
           </div>
           <div class="wallet-grid" id="walletGrid"></div>
           <div class="wallet-footer" id="walletFooter"></div>
+        </section>
+
+        <!-- Pendientes por comprar o mejorar -->
+        <section class="card pending-card" id="pendingSection" aria-label="Pendientes por comprar o mejorar">
+          <div class="card-head wallet-head">
+            <div>
+              <h2>Por comprar o mejorar</h2>
+              <p class="muted" id="pendingSub">Lista de compras y mejoras pendientes</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="btnAddPending">+ Agregar</button>
+          </div>
+          <div class="pending-list" id="pendingList"></div>
+          <div class="wallet-footer" id="pendingFooter"></div>
         </section>
 
         <div class="dashboard-stack" id="dashboardBlocks">
@@ -425,13 +438,47 @@
     </div>
   </div>
 
+  <!-- Add Pending Item Modal -->
+  <div class="modal-backdrop hidden" id="pendingModal" role="dialog" aria-modal="true" aria-labelledby="pendingModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="pendingModalTitle">Nuevo pendiente</h2>
+        <button type="button" class="icon-btn" id="btnClosePendingModal" aria-label="Cerrar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="pendingForm" novalidate>
+        <div class="type-toggle" id="pendingTypeToggle">
+          <button type="button" class="type-btn active" data-ptype="Comprar">Comprar</button>
+          <button type="button" class="type-btn" data-ptype="Mejorar">Mejorar</button>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inputPendingTitle">¿Qué quieres comprar o mejorar?</label>
+          <input type="text" id="inputPendingTitle" class="text-input-full" placeholder="Ej. Lentes de contacto" maxlength="80" required />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="inputPendingCost">Costo aproximado</label>
+          <div class="amount-field amount-field-sm">
+            <span class="currency-prefix">$</span>
+            <input type="text" inputmode="numeric" id="inputPendingCost" placeholder="0" autocomplete="off" />
+          </div>
+        </div>
+        <div class="form-error" id="pendingFormError"></div>
+        <button type="submit" class="btn-primary btn-full">Guardar pendiente</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Subtle Undo Toast -->
   <div class="toast hidden" id="toast" role="status" aria-live="polite">
     <span id="toastText"></span>
     <button type="button" class="toast-undo hidden" id="toastUndo">Deshacer</button>
   </div>
 
-  <script src="datos_sergio.js?v=20261223a"></script>
-  <script src="app.js?v=20261223a"></script>
+  <script src="datos_sergio.js?v=20261223b"></script>
+  <script src="app.js?v=20261223b"></script>
 </body>
 </html>
