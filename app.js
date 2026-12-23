@@ -101,6 +101,15 @@
       completado: false
     },
     {
+      id: "pend_moto_soldar_maletas",
+      grupo: "Moto",
+      titulo: "Soldar estructura de las maletas",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
       id: "pend_impuesto_zontes_350",
       grupo: "Moto",
       titulo: "Impuesto moto Zontes 350 (Enero)",
