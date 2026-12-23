@@ -1155,6 +1155,120 @@ tfoot td {
   grid-template-columns: repeat(3, 1fr);
 }
 
+/* ---------------- PENDIENTES TAB & COLLAPSIBLE GROUPS ---------------- */
+@media (max-width: 720px) {
+  .mobile-nav.mobile-nav-5 {
+    grid-template-columns: repeat(5, 1fr);
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .mobile-nav.mobile-nav-5 .m-tab {
+    font-size: 10px;
+  }
+}
+
+.pending-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pending-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pending-group {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.pending-group-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+.pending-group-head:hover {
+  background-color: var(--surface-hover);
+}
+
+.pending-group-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.pending-group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.pending-group-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pending-group-count {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 1px;
+}
+
+.pending-group-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pending-group-sum {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pending-chevron {
+  color: var(--text-secondary);
+  transition: transform 0.18s ease;
+  flex-shrink: 0;
+}
+.pending-group.open .pending-chevron {
+  transform: rotate(180deg);
+}
+
+.pending-group-body {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+}
+.pending-group:not(.open) .pending-group-body {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .pending-kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
 .pending-cost {
   font-size: 15px;
   font-weight: 600;

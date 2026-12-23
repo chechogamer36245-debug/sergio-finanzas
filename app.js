@@ -38,16 +38,9 @@
   const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 19787 }; // Calibrado: Efectivo $315.000 (2026-12-23) y Banco $445.387 (2026-12-22)
   const DEFAULT_PENDING_ITEMS = [
     {
-      id: "pend_casa_pomos",
-      titulo: "Casa: Mejorar pomos de armarios",
-      costo: 0,
-      tipo: "Mejorar",
-      fecha: "2026-12-23",
-      completado: false
-    },
-    {
-      id: "pend_casa_panetar",
-      titulo: "Casa: Pañetar",
+      id: "pend_casa_repintado",
+      grupo: "Mejoras de la casa",
+      titulo: "Repintado",
       costo: 0,
       tipo: "Mejorar",
       fecha: "2026-12-23",
@@ -55,23 +48,26 @@
     },
     {
       id: "pend_casa_marcos_ventanas",
-      titulo: "Casa: Marcos de ventanas",
+      grupo: "Mejoras de la casa",
+      titulo: "Marcos de ventanas",
       costo: 0,
       tipo: "Mejorar",
       fecha: "2026-12-23",
       completado: false
     },
     {
-      id: "pend_casa_repintado",
-      titulo: "Casa: Repintado",
+      id: "pend_casa_panetar",
+      grupo: "Mejoras de la casa",
+      titulo: "Pañetar",
       costo: 0,
       tipo: "Mejorar",
       fecha: "2026-12-23",
       completado: false
     },
     {
-      id: "pend_reparar_laptop",
-      titulo: "Reparar pantalla de mi laptop",
+      id: "pend_casa_pomos",
+      grupo: "Mejoras de la casa",
+      titulo: "Mejorar pomos de armarios",
       costo: 0,
       tipo: "Mejorar",
       fecha: "2026-12-23",
@@ -79,6 +75,7 @@
     },
     {
       id: "pend_reparar_apple_watch",
+      grupo: "Tecnología",
       titulo: "Reparar Apple Watch",
       costo: 0,
       tipo: "Mejorar",
@@ -86,22 +83,40 @@
       completado: false
     },
     {
-      id: "pend_impuesto_zontes_350",
-      titulo: "Impuesto moto Zontes 350 (Enero)",
+      id: "pend_reparar_laptop",
+      grupo: "Tecnología",
+      titulo: "Reparar pantalla de mi laptop",
       costo: 0,
-      tipo: "Pagar",
-      fecha: "2027-01-01",
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
       completado: false
     },
     {
       id: "pend_lentes_contacto",
+      grupo: "Personal / Salud",
       titulo: "Lentes de contacto",
       costo: 650000,
       tipo: "Comprar",
       fecha: "2026-12-23",
       completado: false
+    },
+    {
+      id: "pend_impuesto_zontes_350",
+      grupo: "Moto",
+      titulo: "Impuesto moto Zontes 350 (Enero)",
+      costo: 0,
+      tipo: "Pagar",
+      fecha: "2027-01-01",
+      completado: false
     }
   ];
+  const PENDING_GROUP_COLORS = {
+    "Mejoras de la casa": "#F59E0B",
+    "Tecnología": "#3B82F6",
+    "Personal / Salud": "#10B981",
+    "Moto": "#06B6D4",
+    "Otros": "#8B5CF6"
+  };
   const DEFAULT_BLOCK_ORDER = ["reciente", "categorias", "flujo", "metodos"];
 
   function loadDismissedPendingIds() {
@@ -122,12 +137,21 @@
   }
 
   function loadPendingItems() {
+    const defaultById = new Map(DEFAULT_PENDING_ITEMS.map((d) => [d.id, d]));
     try {
       const raw = localStorage.getItem(LS_KEY_PENDING_ITEMS);
       if (raw !== null) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          const valid = parsed.filter((p) => p && typeof p.id === "string" && typeof p.titulo === "string");
+          const valid = parsed
+            .filter((p) => p && typeof p.id === "string" && typeof p.titulo === "string")
+            .map((p) => {
+              const def = defaultById.get(p.id);
+              if (def) {
+                return { ...p, grupo: p.grupo || def.grupo, titulo: p.titulo.replace(/^Casa:\s*/i, "") };
+              }
+              return { ...p, grupo: p.grupo || "Otros" };
+            });
           const existingIds = new Set(valid.map((p) => p.id));
           const dismissed = loadDismissedPendingIds();
           const newDefaults = DEFAULT_PENDING_ITEMS.filter((d) => !existingIds.has(d.id) && !dismissed.has(d.id)).map((d) => ({ ...d }));
@@ -208,6 +232,7 @@
     walletOffsets: loadWalletOffsets(),
     pendingItems: loadPendingItems(),
     selectedPendingType: "Comprar",
+    openPendingGroups: new Set(),
     dataVersion: 1,
     quickType: "gasto",
     selectedQuickCat: "FOOD",
@@ -530,14 +555,15 @@
     inputWalletCash: document.getElementById("inputWalletCash"),
     inputWalletTransfer: document.getElementById("inputWalletTransfer"),
     btnResetWallet: document.getElementById("btnResetWallet"),
+    pendingKpis: document.getElementById("pendingKpis"),
     pendingSub: document.getElementById("pendingSub"),
     pendingList: document.getElementById("pendingList"),
-    pendingFooter: document.getElementById("pendingFooter"),
     btnAddPending: document.getElementById("btnAddPending"),
     pendingModal: document.getElementById("pendingModal"),
     btnClosePendingModal: document.getElementById("btnClosePendingModal"),
     pendingForm: document.getElementById("pendingForm"),
     pendingTypeToggle: document.getElementById("pendingTypeToggle"),
+    inputPendingGroup: document.getElementById("inputPendingGroup"),
     inputPendingTitle: document.getElementById("inputPendingTitle"),
     inputPendingCost: document.getElementById("inputPendingCost"),
     pendingFormError: document.getElementById("pendingFormError")
@@ -698,67 +724,6 @@
           <span class="wallet-total-val tabular ${!state.privacy && wallet.total > 0 ? "val-pos" : !state.privacy && wallet.total < 0 ? "val-neg" : ""}">${fmtSigned(wallet.total)}</span>
         </div>
         <div class="wallet-credit-note tabular">Tarjeta de crédito (Dic): ${fmtCOP(wallet.creditOut)}</div>
-      `;
-    }
-
-    // Render Pendientes por comprar o mejorar
-    if (els.pendingList && els.pendingFooter) {
-      const items = state.pendingItems || [];
-      const activeItems = items.filter((i) => !i.completado);
-      const doneCount = items.length - activeItems.length;
-      const totalEstimated = activeItems.reduce((acc, i) => acc + Number(i.costo || 0), 0);
-
-      if (els.pendingSub) {
-        els.pendingSub.textContent = items.length === 0
-          ? "Sin compras ni mejoras pendientes"
-          : `${activeItems.length} pendiente${activeItems.length === 1 ? "" : "s"}${doneCount > 0 ? ` · ${doneCount} completado${doneCount === 1 ? "" : "s"}` : ""}`;
-      }
-
-      if (items.length === 0) {
-        els.pendingList.innerHTML = `
-          <div class="empty-state">
-            <h3>Sin pendientes registrados</h3>
-            <p>Agrega cosas que planeas comprar o mejorar para presupuestarlas.</p>
-            <button type="button" class="btn-primary" data-action="add-pending">Agregar pendiente</button>
-          </div>
-        `;
-      } else {
-        const sorted = items.slice().sort((a, b) => Number(Boolean(a.completado)) - Number(Boolean(b.completado)));
-        els.pendingList.innerHTML = sorted
-          .map((item) => `
-            <div class="pending-row ${item.completado ? "done" : ""}" data-pid="${escapeHtml(item.id)}">
-              <input type="checkbox" class="pending-check" ${item.completado ? "checked" : ""} aria-label="Marcar ${escapeHtml(item.titulo)} como completado" />
-              <div class="pending-info">
-                <div class="pending-title">${escapeHtml(item.titulo)}</div>
-                <div class="pending-meta">
-                  <span class="pending-tag ${item.tipo === "Mejorar" ? "mejorar" : item.tipo === "Pagar" ? "pagar" : ""}">${escapeHtml(item.tipo || "Comprar")}</span>
-                  <span>${formatShortDate(item.fecha, "Dic")}</span>
-                </div>
-              </div>
-              <div class="pending-cost tabular">${item.costo > 0 ? `~${fmtCOP(item.costo)}` : "Sin monto"}</div>
-              <button type="button" class="pending-del" data-del-pending="${escapeHtml(item.id)}" title="Eliminar" aria-label="Eliminar ${escapeHtml(item.titulo)}">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-          `)
-          .join("");
-      }
-
-      const coverNote = totalEstimated > 0
-        ? (wallet.total >= totalEstimated
-          ? `Cubierto con tu dinero actual`
-          : `Faltan ${fmtCOP(totalEstimated - Math.max(0, wallet.total))} frente a tu líquido actual`)
-        : "Todo al día";
-
-      els.pendingFooter.innerHTML = `
-        <div>
-          <span class="wallet-total-label">Total estimado pendiente:</span>
-          <span class="wallet-total-val tabular">${fmtCOP(totalEstimated)}</span>
-        </div>
-        <div class="wallet-credit-note tabular ${!state.privacy && totalEstimated > 0 && wallet.total >= totalEstimated ? "val-pos" : ""}">${coverNote}</div>
       `;
     }
 
@@ -1132,10 +1097,118 @@
       .join("");
   }
 
+  function renderPendientes() {
+    if (!els.pendingList) return;
+    const { wallet } = getAnalytics();
+    const items = state.pendingItems || [];
+    const activeItems = items.filter((i) => !i.completado);
+    const doneCount = items.length - activeItems.length;
+    const totalEstimated = activeItems.reduce((acc, i) => acc + Number(i.costo || 0), 0);
+
+    // Group items by category
+    const groupMap = new Map();
+    items.forEach((item) => {
+      const g = item.grupo || "Otros";
+      if (!groupMap.has(g)) groupMap.set(g, []);
+      groupMap.get(g).push(item);
+    });
+
+    if (els.pendingKpis) {
+      const coverNote = totalEstimated > 0
+        ? (wallet.total >= totalEstimated
+          ? `Cubierto con tu líquido actual (${fmtCOP(wallet.total)})`
+          : `Faltan ${fmtCOP(totalEstimated - Math.max(0, wallet.total))} frente a tu líquido actual`)
+        : "Agrega montos estimados para presupuestar";
+      els.pendingKpis.innerHTML = `
+        <article class="mini-kpi">
+          <div class="card-label">Total estimado pendiente</div>
+          <div class="mini-kpi-val tabular">${fmtCOP(totalEstimated)}</div>
+          <div class="mini-kpi-sub ${!state.privacy && totalEstimated > 0 && wallet.total >= totalEstimated ? "val-pos" : ""}">${coverNote}</div>
+        </article>
+        <article class="mini-kpi">
+          <div class="card-label">Pendientes activos</div>
+          <div class="mini-kpi-val tabular">${activeItems.length}</div>
+          <div class="mini-kpi-sub">${groupMap.size} categorías${doneCount > 0 ? ` · ${doneCount} completados` : ""}</div>
+        </article>
+      `;
+    }
+
+    if (els.pendingSub) {
+      els.pendingSub.textContent = items.length === 0
+        ? "Sin compras ni mejoras pendientes"
+        : "Toca una categoría para desplegar sus pendientes";
+    }
+
+    if (items.length === 0) {
+      els.pendingList.innerHTML = `
+        <div class="empty-state">
+          <h3>Sin pendientes registrados</h3>
+          <p>Agrega cosas que planeas comprar, mejorar o pagar.</p>
+          <button type="button" class="btn-primary" data-action="add-pending">Agregar pendiente</button>
+        </div>
+      `;
+      return;
+    }
+
+    els.pendingList.innerHTML = Array.from(groupMap.entries())
+      .map(([groupName, groupItems]) => {
+        const isOpen = state.openPendingGroups.has(groupName);
+        const activeInGroup = groupItems.filter((i) => !i.completado);
+        const groupSum = activeInGroup.reduce((acc, i) => acc + Number(i.costo || 0), 0);
+        const color = PENDING_GROUP_COLORS[groupName] || "#6B7280";
+        const sorted = groupItems.slice().sort((a, b) => Number(Boolean(a.completado)) - Number(Boolean(b.completado)));
+
+        return `
+          <div class="pending-group ${isOpen ? "open" : ""}">
+            <button type="button" class="pending-group-head" data-toggle-group="${escapeHtml(groupName)}" aria-expanded="${isOpen}">
+              <div class="pending-group-left">
+                <span class="pending-group-dot" style="background:${color}"></span>
+                <div>
+                  <div class="pending-group-name">${escapeHtml(groupName)}</div>
+                  <div class="pending-group-count">${activeInGroup.length} pendiente${activeInGroup.length === 1 ? "" : "s"}${groupItems.length > activeInGroup.length ? ` · ${groupItems.length - activeInGroup.length} listo${groupItems.length - activeInGroup.length === 1 ? "" : "s"}` : ""}</div>
+                </div>
+              </div>
+              <div class="pending-group-right">
+                ${groupSum > 0 ? `<span class="pending-group-sum tabular">~${fmtCOP(groupSum)}</span>` : ""}
+                <svg class="pending-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </button>
+            <div class="pending-group-body">
+              ${sorted
+                .map((item) => `
+                  <div class="pending-row ${item.completado ? "done" : ""}" data-pid="${escapeHtml(item.id)}">
+                    <input type="checkbox" class="pending-check" ${item.completado ? "checked" : ""} aria-label="Marcar ${escapeHtml(item.titulo)} como completado" />
+                    <div class="pending-info">
+                      <div class="pending-title">${escapeHtml(item.titulo)}</div>
+                      <div class="pending-meta">
+                        <span class="pending-tag ${item.tipo === "Mejorar" ? "mejorar" : item.tipo === "Pagar" ? "pagar" : ""}">${escapeHtml(item.tipo || "Comprar")}</span>
+                        <span>${formatShortDate(item.fecha, "Dic")}</span>
+                      </div>
+                    </div>
+                    <div class="pending-cost tabular">${item.costo > 0 ? `~${fmtCOP(item.costo)}` : "Por definir"}</div>
+                    <button type="button" class="pending-del" data-del-pending="${escapeHtml(item.id)}" title="Eliminar" aria-label="Eliminar ${escapeHtml(item.titulo)}">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                    </button>
+                  </div>
+                `)
+                .join("")}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
   function renderAll() {
     renderSummary();
     renderMovimientos();
     renderIngresos();
+    renderPendientes();
     renderAnnual();
   }
 
@@ -1539,8 +1612,10 @@
       const costo = digits ? Math.min(999999999, Math.round(Number(digits))) : 0;
       const today = new Date();
       const isoDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+      const grupo = (els.inputPendingGroup && els.inputPendingGroup.value) || "Otros";
       const newPending = {
         id: `pend_${Date.now()}`,
+        grupo,
         titulo,
         costo,
         tipo: state.selectedPendingType || "Comprar",
@@ -1548,13 +1623,14 @@
         completado: false
       };
       state.pendingItems = [newPending, ...state.pendingItems];
+      state.openPendingGroups.add(grupo);
       savePendingItems(state.pendingItems);
       closePendingModal();
-      renderSummary();
+      renderPendientes();
       showToast(`Pendiente agregado: ${titulo}`, () => {
         state.pendingItems = state.pendingItems.filter((p) => p.id !== newPending.id);
         savePendingItems(state.pendingItems);
-        renderSummary();
+        renderPendientes();
         showToast("Pendiente deshecho");
       });
     });
@@ -1572,15 +1648,23 @@
         p.id === id ? { ...p, completado: chk.checked } : p
       );
       savePendingItems(state.pendingItems);
-      renderSummary();
+      renderPendientes();
       showToast(chk.checked ? "Marcado como completado" : "Marcado como pendiente", () => {
         state.pendingItems = prev;
         savePendingItems(state.pendingItems);
-        renderSummary();
+        renderPendientes();
       });
     });
 
     els.pendingList.addEventListener("click", (e) => {
+      const toggleBtn = e.target.closest("[data-toggle-group]");
+      if (toggleBtn) {
+        const groupName = toggleBtn.dataset.toggleGroup;
+        if (state.openPendingGroups.has(groupName)) state.openPendingGroups.delete(groupName);
+        else state.openPendingGroups.add(groupName);
+        renderPendientes();
+        return;
+      }
       const delBtn = e.target.closest("[data-del-pending]");
       if (!delBtn) return;
       const id = delBtn.dataset.delPending;
@@ -1590,11 +1674,11 @@
       state.pendingItems = state.pendingItems.filter((p) => p.id !== id);
       addDismissedPendingId(id);
       savePendingItems(state.pendingItems);
-      renderSummary();
+      renderPendientes();
       showToast(`Eliminado: ${target.titulo}`, () => {
         state.pendingItems = prev;
         savePendingItems(state.pendingItems);
-        renderSummary();
+        renderPendientes();
       });
     });
   }
