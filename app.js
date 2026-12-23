@@ -38,6 +38,24 @@
   const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 19787 }; // Calibrado: Efectivo $315.000 (2026-12-23) y Banco $445.387 (2026-12-22)
   const DEFAULT_PENDING_ITEMS = [
     {
+      id: "pend_casa_cortina_estudio",
+      grupo: "Mejoras de la casa",
+      titulo: "Reparar cortina del estudio",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
+      id: "pend_casa_pared_estudio",
+      grupo: "Mejoras de la casa",
+      titulo: "Arreglar pared del estudio (pintura despegada)",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
       id: "pend_casa_repintado",
       grupo: "Mejoras de la casa",
       titulo: "Repintado",
