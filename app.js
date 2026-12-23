@@ -33,6 +33,7 @@
   const LS_KEY_PRIVACY = "sm_fintech_v2_privacy";
   const LS_KEY_BLOCK_ORDER = "sm_fintech_v3_block_order";
   const LS_KEY_WALLET_OFFSETS = "sm_fintech_v2_wallet_offsets";
+  const DEFAULT_WALLET_OFFSETS = { cash: 0, transfer: 19787 }; // Calibrado a banco real $445.387 (2026-12-22)
   const DEFAULT_BLOCK_ORDER = ["reciente", "categorias", "flujo", "metodos"];
 
   function loadWalletOffsets() {
@@ -42,7 +43,7 @@
         return { cash: Math.round(Number(parsed.cash)), transfer: Math.round(Number(parsed.transfer)) };
       }
     } catch {}
-    return { cash: 0, transfer: 0 };
+    return { ...DEFAULT_WALLET_OFFSETS };
   }
 
   function saveWalletOffsets(offsets) {
