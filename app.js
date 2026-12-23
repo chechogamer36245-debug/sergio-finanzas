@@ -38,6 +38,54 @@
   const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 19787 }; // Calibrado: Efectivo $315.000 (2026-12-23) y Banco $445.387 (2026-12-22)
   const DEFAULT_PENDING_ITEMS = [
     {
+      id: "pend_casa_pomos",
+      titulo: "Casa: Mejorar pomos de armarios",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
+      id: "pend_casa_panetar",
+      titulo: "Casa: Pañetar",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
+      id: "pend_casa_marcos_ventanas",
+      titulo: "Casa: Marcos de ventanas",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
+      id: "pend_casa_repintado",
+      titulo: "Casa: Repintado",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
+      id: "pend_reparar_laptop",
+      titulo: "Reparar pantalla de mi laptop",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
+      id: "pend_reparar_apple_watch",
+      titulo: "Reparar Apple Watch",
+      costo: 0,
+      tipo: "Mejorar",
+      fecha: "2026-12-23",
+      completado: false
+    },
+    {
       id: "pend_impuesto_zontes_350",
       titulo: "Impuesto moto Zontes 350 (Enero)",
       costo: 0,
