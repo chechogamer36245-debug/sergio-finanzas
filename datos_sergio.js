@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-24 08:58",
+    "ultima_actualizacion":  "2026-12-24 16:22",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,15 +174,15 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  372770,
-                                   "compras":  1201420,
+                                   "compras":  1175720,
                                    "casa":  336880,
                                    "gasolina":  154200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2235160,
-                                   "total":  2235160
+                                   "total_personal":  2209460,
+                                   "total":  2209460
                                }
                            ],
     "movimientos":  [
@@ -210,7 +210,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-23",
                             "descripcion":  "Éxito compra de regalo",
-                            "valor":  51200,
+                            "valor":  25500,
                             "metodo":  "Crédito"
                         },
                         {
