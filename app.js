@@ -110,6 +110,15 @@
       completado: false
     },
     {
+      id: "pend_creatina",
+      grupo: "Personal / Salud",
+      titulo: "Creatina para entrenar",
+      costo: 0,
+      tipo: "Comprar",
+      fecha: "2026-12-25",
+      completado: false
+    },
+    {
       id: "pend_lentes_contacto",
       grupo: "Personal / Salud",
       titulo: "Lentes de contacto",

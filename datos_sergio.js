@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-24 16:22",
+    "ultima_actualizacion":  "2026-12-25 11:40",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,29 +174,29 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  372770,
-                                   "compras":  1175720,
+                                   "compras":  1180720,
                                    "casa":  336880,
                                    "gasolina":  154200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2209460,
-                                   "total":  2209460
+                                   "total_personal":  2214460,
+                                   "total":  2214460
                                }
                            ],
     "movimientos":  [
                         {
-                            "id":  "440ec123-1420-81f6-916c-c3bf9bdb15be",
+                            "id":  "441ec123-1420-817c-a483-cf8bbb98ba61",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-13",
-                            "descripcion":  "D1: Condones Durex",
+                            "descripcion":  "D1: c",
                             "valor":  10550,
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43fec123-1420-8100-8184-f9ece4684d7e",
+                            "id":  "440ec123-1420-81f6-916c-c3bf9bdb15be",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-01",
@@ -205,16 +205,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43eec123-1420-8172-b03c-f8d02e4de5b4",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-23",
-                            "descripcion":  "Éxito compra de regalo",
-                            "valor":  25500,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
+                            "id":  "43fec123-1420-8100-8184-f9ece4684d7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-14",
@@ -223,7 +214,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
+                            "id":  "43eec123-1420-8172-b03c-f8d02e4de5b4",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-24",
+                            "descripcion":  "Dollar King — Bolsas de regalo",
+                            "valor":  5000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-02",
@@ -232,7 +232,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
+                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-18",
@@ -241,7 +241,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
+                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -250,7 +250,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
+                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -259,25 +259,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-22",
-                            "descripcion":  "Protector de pantalla para iPhone de Daniela",
-                            "valor":  10000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-04",
-                            "descripcion":  "Boxer en Surtido",
-                            "valor":  42000,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
+                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -286,7 +268,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
+                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-23",
+                            "descripcion":  "Éxito compra de regalo",
+                            "valor":  25500,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-22",
+                            "descripcion":  "Protector de pantalla para iPhone de Daniela",
+                            "valor":  10000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-21",
@@ -295,13 +295,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-22",
                             "descripcion":  "Reparación de iPhone (Tienda de Dago)",
                             "valor":  60000,
                             "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-04",
+                            "descripcion":  "Boxer en Surtido",
+                            "valor":  42000,
+                            "metodo":  "Crédito"
                         },
                         {
                             "id":  "43fec123-1420-8114-9397-d2736c2bc4ed",
