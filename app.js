@@ -38,6 +38,42 @@
   const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 19787 }; // Calibrado: Efectivo $315.000 (2026-12-23) y Banco $445.387 (2026-12-22)
   const DEFAULT_PENDING_ITEMS = [
     {
+      id: "pend_mercado_batavias_20261226",
+      grupo: "Mercado",
+      titulo: "4 Batavias",
+      costo: 0,
+      tipo: "Comprar",
+      fecha: "2026-12-26",
+      completado: false
+    },
+    {
+      id: "pend_mercado_aguacate_20261226",
+      grupo: "Mercado",
+      titulo: "1 Aguacate",
+      costo: 0,
+      tipo: "Comprar",
+      fecha: "2026-12-26",
+      completado: false
+    },
+    {
+      id: "pend_mercado_arroz_20261226",
+      grupo: "Mercado",
+      titulo: "3 Lbs de arroz",
+      costo: 0,
+      tipo: "Comprar",
+      fecha: "2026-12-26",
+      completado: false
+    },
+    {
+      id: "pend_mercado_frijol_20261226",
+      grupo: "Mercado",
+      titulo: "1 Lb de frijol",
+      costo: 0,
+      tipo: "Comprar",
+      fecha: "2026-12-26",
+      completado: false
+    },
+    {
       id: "pend_casa_cortina_estudio",
       grupo: "Mejoras de la casa",
       titulo: "Reparar cortina del estudio",
@@ -147,6 +183,7 @@
     }
   ];
   const PENDING_GROUP_COLORS = {
+    "Mercado": "#22C55E",
     "Mejoras de la casa": "#F59E0B",
     "Tecnología": "#3B82F6",
     "Personal / Salud": "#10B981",
