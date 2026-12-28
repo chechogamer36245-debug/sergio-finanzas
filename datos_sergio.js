@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-28 17:27",
+    "ultima_actualizacion":  "2026-12-28 17:29",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -175,14 +175,14 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes":  "Diciembre",
                                    "comida":  396270,
                                    "compras":  1256220,
-                                   "casa":  336880,
+                                   "casa":  341880,
                                    "gasolina":  154200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2313460,
-                                   "total":  2313460
+                                   "total_personal":  2318460,
+                                   "total":  2318460
                                }
                            ],
     "movimientos":  [
@@ -565,7 +565,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43dec123-1420-81d9-9181-c97ea1577428",
+                            "id":  "444ec123-1420-81ab-a40a-e944df9f1812",
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-14",
@@ -574,7 +574,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
+                            "id":  "43dec123-1420-81d9-9181-c97ea1577428",
+                            "mes":  "Diciembre",
+                            "categoria":  "CASA",
+                            "fecha":  "2026-12-19",
+                            "descripcion":  "Pago recibo de la luz",
+                            "valor":  181350,
+                            "metodo":  "Efectivo"
+                        },
+                        {
                             "id":  "43cec123-1420-8130-b353-d8b2632f6191",
+                            "mes":  "Diciembre",
+                            "categoria":  "CASA",
+                            "fecha":  "2026-12-28",
+                            "descripcion":  "Garrafón de agua para la casa",
+                            "valor":  5000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "436ec123-1420-8158-b687-fc9f24092003",
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-21",
@@ -583,21 +601,12 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "436ec123-1420-8158-b687-fc9f24092003",
+                            "id":  "427ec123-1420-8021-b035-cffcd7d69112",
                             "mes":  "Diciembre",
                             "categoria":  "CASA",
                             "fecha":  "2026-12-14",
                             "descripcion":  "Pago Agua",
                             "valor":  52530,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "427ec123-1420-8021-b035-cffcd7d69112",
-                            "mes":  "Diciembre",
-                            "categoria":  "CASA",
-                            "fecha":  "2026-12-19",
-                            "descripcion":  "Pago recibo de la luz",
-                            "valor":  181350,
                             "metodo":  "Efectivo"
                         },
                         {
