@@ -35,7 +35,7 @@
   const LS_KEY_WALLET_OFFSETS = "sm_fintech_v2_wallet_offsets";
   const LS_KEY_PENDING_ITEMS = "sm_fintech_v2_pending_items";
   const LS_KEY_PENDING_DISMISSED = "sm_fintech_v2_pending_dismissed";
-  const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 19787 }; // Calibrado: Efectivo $315.000 (2026-12-23) y Banco $445.387 (2026-12-22)
+  const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: -39582, credit: 1457401 }; // Calibrado: Efectivo $256.800, Banco $386.018 y Crédito *2451 $1.960.621 (2026-12-28)
   const DEFAULT_PENDING_ITEMS = [
     {
       id: "pend_mercado_batavias_20261226",
@@ -245,7 +245,11 @@
     try {
       const parsed = JSON.parse(localStorage.getItem(LS_KEY_WALLET_OFFSETS) || "null");
       if (parsed && Number.isFinite(Number(parsed.cash)) && Number.isFinite(Number(parsed.transfer))) {
-        return { cash: Math.round(Number(parsed.cash)), transfer: Math.round(Number(parsed.transfer)) };
+        return {
+          cash: Math.round(Number(parsed.cash)),
+          transfer: Math.round(Number(parsed.transfer)),
+          credit: Number.isFinite(Number(parsed.credit)) ? Math.round(Number(parsed.credit)) : DEFAULT_WALLET_OFFSETS.credit
+        };
       }
     } catch {}
     return { ...DEFAULT_WALLET_OFFSETS };
@@ -484,6 +488,7 @@
         autoTransfer,
         cash: autoCash + (state.walletOffsets.cash || 0),
         transfer: autoTransfer + (state.walletOffsets.transfer || 0),
+        creditDebt: creditOut + (state.walletOffsets.credit || 0),
         hasManualOffset: (state.walletOffsets.cash || 0) !== 0 || (state.walletOffsets.transfer || 0) !== 0
       };
       wallet.total = wallet.cash + wallet.transfer;
@@ -796,7 +801,7 @@
           <span class="wallet-total-label">Total líquido actual:</span>
           <span class="wallet-total-val tabular ${!state.privacy && wallet.total > 0 ? "val-pos" : !state.privacy && wallet.total < 0 ? "val-neg" : ""}">${fmtSigned(wallet.total)}</span>
         </div>
-        <div class="wallet-credit-note tabular">Tarjeta de crédito (Dic): ${fmtCOP(wallet.creditOut)}</div>
+        <div class="wallet-credit-note tabular">Deuda Tarjeta Crédito (*2451): ${fmtCOP(wallet.creditDebt)}</div>
       `;
     }
 
