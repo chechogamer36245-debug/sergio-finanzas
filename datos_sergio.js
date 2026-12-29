@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-29 16:02",
+    "ultima_actualizacion":  "2026-12-29 16:26",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -980,6 +980,15 @@ window.DATOS_SERGIO_PERSONAL = {
                         }
                     ],
     "ingresos":  [
+                     {
+                         "cliente":  "Amante Gastrobar",
+                         "empresa":  "Amante Gastrobar",
+                         "trabajo":  "Ingreso / Retiro Gastrobar",
+                         "cotizacion":  1250000,
+                         "fecha":  "2026-12-29",
+                         "metodo":  "Efectivo",
+                         "estado":  "Pagado"
+                     },
                      {
                          "cliente":  "Restaurante Amante",
                          "empresa":  "Amante Restaurante",
