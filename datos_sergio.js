@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-28 17:29",
+    "ultima_actualizacion":  "2026-12-29 16:02",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,29 +174,20 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  396270,
-                                   "compras":  1256220,
+                                   "compras":  1266220,
                                    "casa":  341880,
                                    "gasolina":  154200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2318460,
-                                   "total":  2318460
+                                   "total_personal":  2328460,
+                                   "total":  2328460
                                }
                            ],
     "movimientos":  [
                         {
-                            "id":  "444ec123-1420-81f9-9a25-d78a33515a04",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-01",
-                            "descripcion":  "Juego de pádel",
-                            "valor":  17000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "441ec123-1420-81ba-aa33-c159639c1be1",
+                            "id":  "445ec123-1420-81da-891d-e77a8cafa504",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-14",
@@ -205,16 +196,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "441ec123-1420-817c-a483-cf8bbb98ba61",
+                            "id":  "444ec123-1420-81f9-9a25-d78a33515a04",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-28",
-                            "descripcion":  "Parqueadero",
-                            "valor":  1700,
+                            "fecha":  "2026-12-29",
+                            "descripcion":  "Protector de pantalla",
+                            "valor":  10000,
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "440ec123-1420-81f6-916c-c3bf9bdb15be",
+                            "id":  "441ec123-1420-81ba-aa33-c159639c1be1",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-02",
@@ -223,7 +214,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43fec123-1420-8100-8184-f9ece4684d7e",
+                            "id":  "441ec123-1420-817c-a483-cf8bbb98ba61",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-01",
+                            "descripcion":  "Juego de pádel",
+                            "valor":  17000,
+                            "metodo":  "Bancolombia"
+                        },
+                        {
+                            "id":  "440ec123-1420-81f6-916c-c3bf9bdb15be",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-18",
@@ -232,16 +232,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43eec123-1420-8172-b03c-f8d02e4de5b4",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-24",
-                            "descripcion":  "Panamericana — Audífonos alámbricos + Bluetooth Havit",
-                            "valor":  73800,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
+                            "id":  "43fec123-1420-8100-8184-f9ece4684d7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -250,7 +241,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
+                            "id":  "43eec123-1420-8172-b03c-f8d02e4de5b4",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-28",
+                            "descripcion":  "Parqueadero",
+                            "valor":  1700,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -259,7 +259,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
+                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -268,7 +268,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
+                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-21",
@@ -277,7 +277,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
+                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-22",
@@ -286,25 +286,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-13",
-                            "descripcion":  "D1: c",
-                            "valor":  10550,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-24",
-                            "descripcion":  "Dollar King — Bolsas de regalo",
-                            "valor":  5000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
+                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-04",
@@ -313,7 +295,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
+                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-24",
+                            "descripcion":  "Panamericana — Audífonos alámbricos + Bluetooth Havit",
+                            "valor":  73800,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-13",
+                            "descripcion":  "D1: c",
+                            "valor":  10550,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-22",
@@ -322,13 +322,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-23",
                             "descripcion":  "Éxito compra de regalo",
                             "valor":  25500,
                             "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-24",
+                            "descripcion":  "Dollar King — Bolsas de regalo",
+                            "valor":  5000,
+                            "metodo":  "Efectivo"
                         },
                         {
                             "id":  "444ec123-1420-816b-b46c-fd70477f6ad2",
