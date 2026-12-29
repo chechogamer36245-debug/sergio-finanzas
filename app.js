@@ -146,6 +146,15 @@
       completado: false
     },
     {
+      id: "pend_proteina",
+      grupo: "Personal / Salud",
+      titulo: "Proteína",
+      costo: 0,
+      tipo: "Comprar",
+      fecha: "2026-12-29",
+      completado: false
+    },
+    {
       id: "pend_creatina",
       grupo: "Personal / Salud",
       titulo: "Creatina para entrenar",
