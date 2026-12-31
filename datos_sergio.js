@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-30 08:21",
+    "ultima_actualizacion":  "2026-12-31 08:22",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -174,20 +174,20 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
                                    "comida":  401270,
-                                   "compras":  1295520,
+                                   "compras":  1298320,
                                    "casa":  341880,
                                    "gasolina":  154200,
                                    "fijos":  169890,
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2362760,
-                                   "total":  2362760
+                                   "total_personal":  2365560,
+                                   "total":  2365560
                                }
                            ],
     "movimientos":  [
                         {
-                            "id":  "446ec123-1420-8153-88da-f88c21d2e470",
+                            "id":  "447ec123-1420-81db-b965-e008d35444c4",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -196,43 +196,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "446ec123-1420-81ca-8977-d72090fbdfb7",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-18",
-                            "descripcion":  "SOAT para la moto",
-                            "valor":  560000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "446ec123-1420-8159-83a8-f0d8742e322d",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-30",
-                            "descripcion":  "Cancha partido de fútbol",
-                            "valor":  12000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "445ec123-1420-81da-891d-e77a8cafa504",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-02",
-                            "descripcion":  "Partido fútbol",
-                            "valor":  7000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "444ec123-1420-81f9-9a25-d78a33515a04",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-29",
-                            "descripcion":  "Farmacia — Preservativos",
-                            "valor":  14800,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "441ec123-1420-81ba-aa33-c159639c1be1",
+                            "id":  "446ec123-1420-8153-88da-f88c21d2e470",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -241,16 +205,43 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "441ec123-1420-817c-a483-cf8bbb98ba61",
+                            "id":  "446ec123-1420-81ca-8977-d72090fbdfb7",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-29",
-                            "descripcion":  "Parqueadero Unicentro",
-                            "valor":  2500,
-                            "metodo":  "Crédito"
+                            "fecha":  "2026-12-30",
+                            "descripcion":  "Cancha partido de fútbol",
+                            "valor":  12000,
+                            "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "440ec123-1420-81f6-916c-c3bf9bdb15be",
+                            "id":  "446ec123-1420-8159-83a8-f0d8742e322d",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-31",
+                            "descripcion":  "Platos desechables",
+                            "valor":  2800,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "445ec123-1420-81da-891d-e77a8cafa504",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-18",
+                            "descripcion":  "SOAT para la moto",
+                            "valor":  560000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "444ec123-1420-81f9-9a25-d78a33515a04",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-02",
+                            "descripcion":  "Partido fútbol",
+                            "valor":  7000,
+                            "metodo":  "Bancolombia"
+                        },
+                        {
+                            "id":  "441ec123-1420-81ba-aa33-c159639c1be1",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-19",
@@ -259,7 +250,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43fec123-1420-8100-8184-f9ece4684d7e",
+                            "id":  "441ec123-1420-817c-a483-cf8bbb98ba61",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-29",
+                            "descripcion":  "Farmacia — Preservativos",
+                            "valor":  14800,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "440ec123-1420-81f6-916c-c3bf9bdb15be",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-21",
@@ -268,16 +268,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43eec123-1420-8172-b03c-f8d02e4de5b4",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-14",
-                            "descripcion":  "Parqueadero",
-                            "valor":  2500,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
+                            "id":  "43fec123-1420-8100-8184-f9ece4684d7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-22",
@@ -286,7 +277,16 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
+                            "id":  "43eec123-1420-8172-b03c-f8d02e4de5b4",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-29",
+                            "descripcion":  "Parqueadero Unicentro",
+                            "valor":  2500,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "43eec123-1420-818c-9b67-c328c13a8de9",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-04",
@@ -295,7 +295,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
+                            "id":  "43cec123-1420-81be-a5c2-c990799f1903",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-22",
@@ -304,7 +304,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
+                            "id":  "43cec123-1420-8108-ad14-de8669e1c159",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-23",
@@ -313,7 +313,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
+                            "id":  "43cec123-1420-815e-b95b-e0e6a18ec24c",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-24",
@@ -322,25 +322,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-29",
-                            "descripcion":  "Protector de pantalla",
-                            "valor":  10000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
-                            "mes":  "Diciembre",
-                            "categoria":  "COMPRAS",
-                            "fecha":  "2026-12-01",
-                            "descripcion":  "Juego de pádel",
-                            "valor":  17000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
+                            "id":  "43cec123-1420-8150-b9da-c516b9386ace",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-13",
@@ -349,7 +331,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
+                            "id":  "437ec123-1420-8120-b82a-f29ea64e9e15",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-14",
+                            "descripcion":  "Parqueadero",
+                            "valor":  2500,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "436ec123-1420-8169-ba8c-e8735eba9368",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-29",
+                            "descripcion":  "Protector de pantalla",
+                            "valor":  10000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "42cec123-1420-81db-92f7-c815bb7ecc7e",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-24",
@@ -358,13 +358,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "id":  "42bec123-1420-8131-b2c9-da376b06c244",
                             "mes":  "Diciembre",
                             "categoria":  "COMPRAS",
                             "fecha":  "2026-12-28",
                             "descripcion":  "Parqueadero",
                             "valor":  1700,
                             "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "427ec123-1420-8077-8586-e493c6cdfe0a",
+                            "mes":  "Diciembre",
+                            "categoria":  "COMPRAS",
+                            "fecha":  "2026-12-01",
+                            "descripcion":  "Juego de pádel",
+                            "valor":  17000,
+                            "metodo":  "Bancolombia"
                         },
                         {
                             "id":  "445ec123-1420-810d-bba6-f5752f5b5f15",
