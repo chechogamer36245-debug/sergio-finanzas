@@ -1,7 +1,7 @@
 window.DATOS_SERGIO_PERSONAL = {
     "titular":  "Sergio Monsalve",
     "workspace":  "SERGIO -\u003e ACCOUNT",
-    "ultima_actualizacion":  "2026-12-31 08:33",
+    "ultima_actualizacion":  "2026-12-31 17:04",
     "mes_actual":  "Diciembre",
     "resumen_anual_2026":  [
                                {
@@ -173,7 +173,7 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "orden":  12,
                                    "mes_raw":  "DECEMBER",
                                    "mes":  "Diciembre",
-                                   "comida":  413220,
+                                   "comida":  430380,
                                    "compras":  1298320,
                                    "casa":  341880,
                                    "gasolina":  154200,
@@ -181,8 +181,8 @@ window.DATOS_SERGIO_PERSONAL = {
                                    "moto":  0,
                                    "viajes":  0,
                                    "amante":  0,
-                                   "total_personal":  2377510,
-                                   "total":  2377510
+                                   "total_personal":  2394670,
+                                   "total":  2394670
                                }
                            ],
     "movimientos":  [
@@ -376,43 +376,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "447ec123-1420-8199-85e4-c08df942d4f5",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-03",
-                            "descripcion":  "Helado Ara",
-                            "valor":  4000,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "445ec123-1420-810d-bba6-f5752f5b5f15",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-30",
-                            "descripcion":  "Gaseosa Colombiana-Manzana (Cinco Menos)",
-                            "valor":  11950,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "444ec123-1420-816b-b46c-fd70477f6ad2",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-13",
-                            "descripcion":  "D1: Crispetas dulces",
-                            "valor":  3750,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "43fec123-1420-8114-9397-d2736c2bc4ed",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-29",
-                            "descripcion":  "2 helados supercono",
-                            "valor":  5000,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "43eec123-1420-8162-bb0e-d9d96a42c153",
+                            "id":  "447ec123-1420-81e0-aac5-e4cb8f8ab64b",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-01",
@@ -421,7 +385,43 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "43eec123-1420-8109-a7a3-c4f4750f3b9c",
+                            "id":  "447ec123-1420-8199-85e4-c08df942d4f5",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-31",
+                            "descripcion":  "La Rosa — Monedas chocolate + Oreo White Fudge",
+                            "valor":  17160,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "445ec123-1420-810d-bba6-f5752f5b5f15",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-03",
+                            "descripcion":  "Helado Ara",
+                            "valor":  4000,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "444ec123-1420-816b-b46c-fd70477f6ad2",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-30",
+                            "descripcion":  "Gaseosa Colombiana-Manzana (Cinco Menos)",
+                            "valor":  11950,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "43fec123-1420-8114-9397-d2736c2bc4ed",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-13",
+                            "descripcion":  "D1: Crispetas dulces",
+                            "valor":  3750,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "43eec123-1420-8162-bb0e-d9d96a42c153",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-14",
@@ -430,25 +430,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "43eec123-1420-816f-a35d-e9c96a18bd92",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-13",
-                            "descripcion":  "Comida ramen",
-                            "valor":  26000,
-                            "metodo":  "Transferencia"
-                        },
-                        {
-                            "id":  "43dec123-1420-81b7-8b86-e65a236af0af",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-28",
-                            "descripcion":  "Birriamen",
-                            "valor":  23500,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "43dec123-1420-8181-8f9b-f764295cd382",
+                            "id":  "43eec123-1420-8109-a7a3-c4f4750f3b9c",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-04",
@@ -457,34 +439,25 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "43cec123-1420-8165-aa5d-cf705bc4193f",
+                            "id":  "43eec123-1420-816f-a35d-e9c96a18bd92",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
-                            "fecha":  "2026-12-11",
-                            "descripcion":  "Dollarcity: Chocolate Dubai + Agua Brisa",
-                            "valor":  11000,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "43cec123-1420-819b-b506-c83cfc5e0a01",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-22",
-                            "descripcion":  "Comida guarapo",
-                            "valor":  22000,
-                            "metodo":  "Transferencia"
-                        },
-                        {
-                            "id":  "43cec123-1420-811f-a1e7-fea2c3746a64",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-18",
-                            "descripcion":  "Comida",
+                            "fecha":  "2026-12-29",
+                            "descripcion":  "2 helados supercono",
                             "valor":  5000,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "43dec123-1420-81b7-8b86-e65a236af0af",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-13",
+                            "descripcion":  "Comida ramen",
+                            "valor":  26000,
                             "metodo":  "Transferencia"
                         },
                         {
-                            "id":  "439ec123-1420-81bb-9724-e86e03558c9a",
+                            "id":  "43dec123-1420-8181-8f9b-f764295cd382",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-15",
@@ -493,7 +466,34 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "437ec123-1420-8130-a31d-d20ed511a58f",
+                            "id":  "43cec123-1420-8165-aa5d-cf705bc4193f",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-28",
+                            "descripcion":  "Birriamen",
+                            "valor":  23500,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "43cec123-1420-819b-b506-c83cfc5e0a01",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-11",
+                            "descripcion":  "Dollarcity: Chocolate Dubai + Agua Brisa",
+                            "valor":  11000,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "43cec123-1420-811f-a1e7-fea2c3746a64",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-22",
+                            "descripcion":  "Comida guarapo",
+                            "valor":  22000,
+                            "metodo":  "Transferencia"
+                        },
+                        {
+                            "id":  "439ec123-1420-81bb-9724-e86e03558c9a",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-04",
@@ -502,43 +502,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "437ec123-1420-815f-a95a-e70f7d8373ed",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-21",
-                            "descripcion":  "2 bebidas en Dollarcity",
-                            "valor":  6000,
-                            "metodo":  "Crédito"
-                        },
-                        {
-                            "id":  "437ec123-1420-81bc-9c9d-fc8cdf752665",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-11",
-                            "descripcion":  "Nachos en Amante",
-                            "valor":  16000,
-                            "metodo":  "Transferencia"
-                        },
-                        {
-                            "id":  "436ec123-1420-81fd-85e2-f3ce1be8f316",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-21",
-                            "descripcion":  "2 helados en Supercono",
-                            "valor":  12800,
-                            "metodo":  "Efectivo"
-                        },
-                        {
-                            "id":  "436ec123-1420-81fa-9fee-cd4eae3aff03",
-                            "mes":  "Diciembre",
-                            "categoria":  "FOOD",
-                            "fecha":  "2026-12-09",
-                            "descripcion":  "Huevos",
-                            "valor":  15000,
-                            "metodo":  "Bancolombia"
-                        },
-                        {
-                            "id":  "434ec123-1420-8191-b321-f5df90d691f9",
+                            "id":  "437ec123-1420-8130-a31d-d20ed511a58f",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-15",
@@ -547,7 +511,43 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "433ec123-1420-8139-aa51-ec679472a797",
+                            "id":  "437ec123-1420-815f-a95a-e70f7d8373ed",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-18",
+                            "descripcion":  "Comida",
+                            "valor":  5000,
+                            "metodo":  "Transferencia"
+                        },
+                        {
+                            "id":  "437ec123-1420-81bc-9c9d-fc8cdf752665",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-21",
+                            "descripcion":  "2 bebidas en Dollarcity",
+                            "valor":  6000,
+                            "metodo":  "Crédito"
+                        },
+                        {
+                            "id":  "436ec123-1420-81fd-85e2-f3ce1be8f316",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-11",
+                            "descripcion":  "Nachos en Amante",
+                            "valor":  16000,
+                            "metodo":  "Transferencia"
+                        },
+                        {
+                            "id":  "436ec123-1420-81fa-9fee-cd4eae3aff03",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-21",
+                            "descripcion":  "2 helados en Supercono",
+                            "valor":  12800,
+                            "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "434ec123-1420-8191-b321-f5df90d691f9",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-17",
@@ -556,7 +556,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "431ec123-1420-8134-b781-f1c18595fb9c",
+                            "id":  "433ec123-1420-8139-aa51-ec679472a797",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-20",
@@ -565,7 +565,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "430ec123-1420-81e2-813b-dac79452e095",
+                            "id":  "431ec123-1420-8134-b781-f1c18595fb9c",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-20",
@@ -574,7 +574,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "430ec123-1420-81b2-833d-c4f341239869",
+                            "id":  "430ec123-1420-81e2-813b-dac79452e095",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-20",
@@ -583,7 +583,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "430ec123-1420-8151-ba2c-d16235b19e9c",
+                            "id":  "430ec123-1420-81b2-833d-c4f341239869",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-08",
@@ -592,7 +592,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Crédito"
                         },
                         {
-                            "id":  "430ec123-1420-810d-91e4-dcbac05ff79f",
+                            "id":  "430ec123-1420-8151-ba2c-d16235b19e9c",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-08",
@@ -601,7 +601,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "42eec123-1420-8196-bf94-f7714e7c5332",
+                            "id":  "430ec123-1420-810d-91e4-dcbac05ff79f",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-06",
@@ -610,7 +610,7 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Bancolombia"
                         },
                         {
-                            "id":  "42eec123-1420-81c1-b7a3-d92ede6be28f",
+                            "id":  "42eec123-1420-8196-bf94-f7714e7c5332",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-20",
@@ -619,13 +619,22 @@ window.DATOS_SERGIO_PERSONAL = {
                             "metodo":  "Efectivo"
                         },
                         {
-                            "id":  "427ec123-1420-801b-9f23-c9c31b6e0c21",
+                            "id":  "42eec123-1420-81c1-b7a3-d92ede6be28f",
                             "mes":  "Diciembre",
                             "categoria":  "FOOD",
                             "fecha":  "2026-12-20",
                             "descripcion":  "Dorilocos",
                             "valor":  12000,
                             "metodo":  "Efectivo"
+                        },
+                        {
+                            "id":  "427ec123-1420-801b-9f23-c9c31b6e0c21",
+                            "mes":  "Diciembre",
+                            "categoria":  "FOOD",
+                            "fecha":  "2026-12-09",
+                            "descripcion":  "Huevos",
+                            "valor":  15000,
+                            "metodo":  "Bancolombia"
                         },
                         {
                             "id":  "444ec123-1420-81ab-a40a-e944df9f1812",
