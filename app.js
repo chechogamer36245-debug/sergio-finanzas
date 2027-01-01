@@ -35,7 +35,7 @@
   const LS_KEY_WALLET_OFFSETS = "sm_fintech_v2_wallet_offsets";
   const LS_KEY_PENDING_ITEMS = "sm_fintech_v2_pending_items";
   const LS_KEY_PENDING_DISMISSED = "sm_fintech_v2_pending_dismissed";
-  const DEFAULT_WALLET_OFFSETS = { cash: -446660, transfer: 39920, credit: 729851 }; // Calibrado: Efectivo $1.448.650, Banco $447.520 y Crédito *2451 $1.299.131 (2026-12-31)
+  const DEFAULT_WALLET_OFFSETS = { cash: -1439310, transfer: 39920, credit: 729851 }; // Calibrado: Efectivo $456.000, Banco $447.520 y Crédito *2451 $1.299.131 (2026-12-31)
   const DEFAULT_PENDING_ITEMS = [
     {
       id: "pend_mercado_batavias_20261226",
